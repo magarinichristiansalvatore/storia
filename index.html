@@ -1,0 +1,1137 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Storia 1870–1945</title>
+<meta name="claude:search" content="Sito per studiare storia dalla Belle Époque alla fine del fascismo (1870–1945), con il dopoguerra in un capitolo dedicato. Gli appunti completi sono divisi in lezioni con titolo; dopo ogni lezione c'è una breve verifica e alla fine di ogni capitolo un quiz finale. Ci sono anche linea del tempo, gioco per ordinare gli eventi, flashcard e ricerca negli appunti. Tema scuro verde petrolio con accento verde, pensato per il telefono con barra di navigazione in basso.">
+<meta name="theme-color" content="#001e22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;
+--bg:#001e22;--ink:#eaf2f1;--txt:#c3d3d2;--mute:#8aa3a4;--card:#0a2d32;--card2:#113b41;--line:#1c444b;
+--g:#36cd84;--gt:#5fe0a0;--gs:#0e4334;--r:#ff8a80;--rs:#3f1c1d;--foot:#00161a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;padding-bottom:calc(78px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3,h4{font-family:Manrope,Inter,system-ui,sans-serif;font-weight:600;line-height:1.15;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(32px,7vw,52px);font-weight:500}
+h2{font-size:clamp(25px,5.4vw,36px);font-weight:500}
+h3{font-size:22px}
+p{margin:0 0 14px}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(20px,env(safe-area-inset-left,0px))}
+.narrow{max-width:760px}
+.mute{color:var(--mute)}
+.sec{padding-block:28px 48px}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Manrope,sans-serif;font-weight:700;font-size:18px}
+.dnav{display:none;gap:4px}
+.dnav a{text-decoration:none;padding:9px 16px;border-radius:99px;font-weight:500;color:var(--mute)}
+.dnav a[aria-current]{background:var(--card);color:var(--ink)}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:9px 2px 8px;text-decoration:none;color:var(--mute);font-size:13px;font-weight:500;min-height:62px}
+.tabbar svg{width:24px;height:24px}
+.tabbar a[aria-current]{color:var(--gt)}
+.tabbar a[aria-current] svg{background:var(--gs);border-radius:99px;width:52px;padding:0 14px}
+@media(min-width:900px){.dnav{display:flex}.tabbar{display:none}body{padding-bottom:0}}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:99px;border:0;background:var(--card2);color:var(--ink);font-weight:600;text-decoration:none;text-align:center;line-height:1.3}
+.btn.g{background:var(--g);color:#001e22}
+.btn:disabled{opacity:.35;cursor:default}
+.btn svg{width:18px;height:18px;flex:none}
+.link{background:none;border:0;color:var(--mute);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;font-size:15px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+/* home */
+.hero{text-align:center;padding-block:28px 40px}
+.ringbox{position:relative;width:min(250px,64vw);margin:0 auto 18px}
+.ringbox svg{display:block;width:100%;height:auto}
+.ringbox div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ringbox b{font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(40px,11vw,56px);line-height:1}
+.ringbox span{font-size:15px;color:var(--mute)}
+.hero h1{max-width:16ch;margin:0 auto 12px}
+.hero p{max-width:40ch;margin:0 auto 24px;color:var(--txt)}
+.chs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:18px}
+.ch{background:var(--card);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px;text-align:left;border:0;width:100%}
+.ch small{color:var(--mute);font-size:14px;font-weight:500}
+.ch h3{font-weight:600;font-size:22px}
+.ch .go{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:500;font-size:15px;color:var(--mute)}
+.ch .go i{font-style:normal;flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--card2);color:var(--ink)}
+.how{list-style:none;padding:0;margin:18px 0 0;border-top:1px solid var(--line)}
+.how a{display:grid;grid-template-columns:44px minmax(0,1fr) 24px;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.how .ic{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.how b{display:block;font-family:Manrope,sans-serif;font-size:18px}
+.how span{color:var(--mute);font-size:15px;line-height:1.4}
+.bar{height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--g);border-radius:9px}
+.pills{display:flex;gap:8px;overflow-x:auto;padding:4px 0 10px;margin:14px 0 6px;scrollbar-width:none}
+.pills::-webkit-scrollbar{display:none}
+.pills button{flex:none;border:0;border-radius:99px;background:var(--card);padding:10px 16px;min-height:44px;font-weight:500;font-size:15px;white-space:nowrap}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* lezione */
+.lhead{display:flex;justify-content:space-between;gap:10px;font-size:15px;color:var(--mute);font-weight:500;margin:10px 0 8px}
+.eye{color:var(--gt);font-weight:600;font-size:15px;margin:26px 0 6px}
+.lesson h2{margin:0 0 18px}
+.lesson h2 small{display:block;font-size:15px;font-family:Inter,sans-serif;font-weight:500;color:var(--mute);letter-spacing:0;margin-bottom:4px}
+.txt{color:var(--txt);font-size:17.5px;line-height:1.7}
+.txt b{color:#effff6;font-weight:600;background:var(--gs);border-radius:4px;padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.txt ul{padding-left:1.25em;margin:0 0 16px}
+.txt li{margin:6px 0}
+.txt li::marker{color:var(--gt)}
+.nb{background:var(--card);border-radius:16px;padding:14px 18px;font-size:16px;line-height:1.55}
+.nb strong{color:var(--gt);display:block}
+.duo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:4px 0 18px}
+.duo>div{background:var(--card);border-radius:16px;padding:16px 18px}
+.duo h4{font-size:17px;margin-bottom:6px;color:var(--ink)}
+.duo ul{margin:0;padding-left:1.1em}
+.duo p{margin:0 0 6px;font-size:16px}
+.lnav{display:flex;gap:10px;margin-top:28px}
+.lnav .g{flex:1}
+.skip{text-align:center;margin:8px 0 0}
+details.idx{margin-top:28px;background:var(--card);border-radius:18px}
+details.idx summary{cursor:pointer;padding:16px 20px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:52px}
+details.idx summary::-webkit-details-marker{display:none}
+details.idx summary::after{content:"+";font-size:24px;font-weight:400;color:var(--mute)}
+details.idx[open] summary::after{content:"–"}
+.idx ol{list-style:none;margin:0;padding:0 8px 10px}
+.idx .sh{font-size:14px;color:var(--gt);font-weight:600;padding:12px 12px 4px}
+.idx button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;background:none;border:0;border-radius:12px;padding:10px 12px;min-height:48px;font-size:16px;line-height:1.35}
+.idx button[aria-current]{background:var(--card2);font-weight:600}
+.ck{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--mute)}
+.done .ck{background:var(--g);border-color:var(--g);color:#001e22}
+.endc{background:var(--card);border-radius:22px;padding:24px;margin-top:10px}
+.endc .score{margin-bottom:8px}
+/* quiz */
+.qcard{background:var(--card);border-radius:22px;padding:22px;margin-top:8px}
+.q{font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(20px,4.6vw,25px);line-height:1.3;margin:4px 0 18px}
+.q span{display:block;font-weight:500;color:var(--txt);margin-top:6px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:2px solid transparent;border-radius:14px;background:var(--card2);padding:13px 16px;min-height:52px;font-weight:500;font-size:16.5px;line-height:1.4}
+.opts button.ok{border-color:var(--g);background:var(--gs)}
+.opts button.ko{border-color:var(--r);background:var(--rs)}
+.opts button:disabled{cursor:default;opacity:1}
+.fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--card2);font-size:16px}
+.fb strong{display:block;margin-bottom:2px}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px;margin:6px 0 18px}
+.modes button{text-align:left;border:2px solid transparent;border-radius:16px;background:var(--card);padding:14px 16px;min-height:52px}
+.modes button b{display:block;font-family:Manrope,sans-serif}
+.modes button span{font-size:14px;color:var(--mute)}
+.modes button[aria-pressed=true]{border-color:var(--g);background:var(--gs)}
+.score{font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(60px,17vw,92px);line-height:1;color:var(--gt)}
+/* date */
+.tl{list-style:none;margin:8px 0 0;padding:0}
+.tl li{position:relative;padding:0 0 22px 30px}
+.tl li::before{content:"";position:absolute;left:6px;top:8px;bottom:-8px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl li::after{content:"";position:absolute;left:0;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--g)}
+.tl .d{display:block;font-family:Manrope,sans-serif;font-weight:700;color:var(--gt);font-size:16px}
+.tl .t{color:var(--txt)}
+.tl .c{display:block;font-size:13px;color:var(--mute)}
+.game{background:var(--card);border-radius:22px;padding:22px;margin-top:22px}
+.ord{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.ord li{display:flex;gap:6px;align-items:center;background:var(--card2);border:2px solid transparent;border-radius:14px;padding:6px 6px 6px 14px;font-size:16px;line-height:1.4}
+.ord li span{flex:1;padding-block:6px}
+.ord li.ok{border-color:var(--g)}.ord li.ko{border-color:var(--r)}
+.ord em{font-style:normal;font-weight:700;color:var(--gt);display:block;font-size:14px}
+.ord li.ko em{color:var(--r)}
+.ord button{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);display:grid;place-items:center}
+.ord button:disabled{opacity:.3}
+/* carte */
+.fc{display:grid;place-items:center;text-align:center;min-height:300px;padding:28px;border-radius:24px;background:var(--card);cursor:pointer;user-select:none;-webkit-user-select:none;font-size:19px;line-height:1.5}
+.fc.back{background:var(--ink);color:var(--bg)}
+.fc .f{font-family:Manrope,sans-serif;font-weight:600;font-size:clamp(26px,7vw,40px);line-height:1.15}
+.fc small{display:block;margin-top:16px;font-size:14px;opacity:.75}
+.fstat{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px;font-size:15px;font-weight:500}
+.fstat span{background:var(--card);border-radius:99px;padding:6px 14px}
+.fbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.fbtn2{display:flex;justify-content:center;gap:10px;margin-top:10px}
+/* appunti */
+.search{position:relative;margin:16px 0 8px}
+.search svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;color:var(--mute)}
+#cerca{width:100%;font-size:17px;padding:14px 16px 14px 46px;border:0;border-radius:99px;background:var(--card);min-height:52px}
+#cerca::placeholder{color:var(--mute)}
+.ap h3.cht{font-size:clamp(24px,5vw,30px);font-weight:500;margin:40px 0 4px}
+.ap .sh{color:var(--gt);font-weight:600;margin:22px 0 0}
+.ap article{padding:16px 0;border-bottom:1px solid var(--line)}
+.ap article h4{font-size:19px;margin-bottom:10px}
+mark{background:var(--g);color:#001e22;border-radius:3px;padding:0 2px}
+footer{background:var(--foot);color:var(--txt);padding-block:36px}
+footer p{max-width:60ch}
+/* effetti */
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.snd{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink)}
+.snd svg{width:22px;height:22px}
+.praise{display:block;font-family:Manrope,sans-serif;font-size:22px;margin-bottom:4px}
+.streak{display:inline-flex;align-items:center;gap:6px;background:var(--gs);color:var(--gt);border-radius:99px;padding:3px 12px;font-weight:700;font-size:14px}
+.streak svg{width:15px;height:15px}
+.toast{position:fixed;left:50%;top:76px;z-index:60;transform:translateX(-50%);background:var(--g);color:#001e22;font-family:Manrope,sans-serif;font-weight:700;font-size:18px;padding:10px 22px;border-radius:99px;box-shadow:0 8px 30px rgba(0,0,0,.4);pointer-events:none;white-space:nowrap}
+@media(prefers-reduced-motion:no-preference){
+ .opts button.ok{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+ .opts button.ko{animation:shake .4s}
+ .score,.praise{animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+ .streak{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+ .toast{animation:toast 1.8s ease forwards}
+ .qcard,.lesson h2,.txt{animation:rise .35s ease}
+ .btn:active,.opts button:active,.ch:active{transform:scale(.97)}
+ .ord li{transition:transform .2s}
+}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes toast{0%{opacity:0;transform:translate(-50%,-14px) scale(.9)}12%,75%{opacity:1;transform:translate(-50%,0) scale(1)}100%{opacity:0;transform:translate(-50%,-10px)}}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){.bar i{transition:width .35s}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+ <a class="logo" href="#home"><svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><circle cx="13" cy="13" r="11" fill="none" stroke="#36cd84" stroke-width="3" stroke-dasharray="2.4 2"/><circle cx="13" cy="13" r="4.5" fill="#36cd84"/></svg>Storia 1870–1945</a>
+ <nav class="dnav" aria-label="Sezioni"><a href="#home">Home</a><a href="#lezioni">Lezioni</a><a href="#date">Date</a><a href="#quiz">Quiz</a><a href="#carte">Carte</a><a href="#appunti">Appunti</a></nav>
+ <button class="snd" id="snd" aria-label="Suoni attivi: tocca per disattivarli"></button>
+</div></header>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<main>
+<section id="v-home" class="wrap">
+ <div class="hero">
+  <div class="ringbox"><svg id="ring" viewBox="0 0 300 300" aria-hidden="true"></svg><div><b id="perc">0%</b><span>studiato</span></div></div>
+  <h1>Dalla Belle Époque alla fine del fascismo</h1>
+  <p>Tutti i tuoi appunti in 5 capitoli. Leggi una lezione, fai la verifica, passa alla successiva. A fine capitolo c'è il quiz finale.</p>
+  <a class="btn g" id="cont" href="#lezioni">Inizia a studiare</a>
+ </div>
+ <h2>I capitoli</h2>
+ <div class="chs" id="chs"></div>
+ <div class="sec">
+  <h2>Come studiare</h2>
+  <ul class="how">
+   <li><a href="#lezioni"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg></span><span><b>Lezioni e verifiche</b><span>Leggi una lezione, rispondi a 2 o 3 domande, poi vai avanti. A fine capitolo, quiz finale.</span></span><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></li>
+   <li><a href="#date"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span><b>Date</b><span>Tutti gli eventi in ordine e un gioco per riordinarli.</span></span><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></li>
+   <li><a href="#quiz"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></span><span><b>Quiz libero</b><span>10 domande su un capitolo o su tutto, e il ripasso dei tuoi errori.</span></span><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></li>
+   <li><a href="#carte"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg></span><span><b>Carte</b><span>Personaggi e parole chiave: gira la carta e controlla.</span></span><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></li>
+   <li><a href="#appunti"><span class="ic"><svg class="i" width="22" height="22" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg></span><span><b>Appunti</b><span>Tutto il testo in una pagina, con la ricerca.</span></span><svg class="i" width="20" height="20" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a></li>
+  </ul>
+ </div>
+</section>
+
+<section id="v-lezioni" class="wrap narrow sec" hidden>
+ <h2>Lezioni</h2>
+ <div class="pills" id="lpills"></div>
+ <div id="lesson" class="lesson"></div>
+ <details class="idx" id="idx"><summary id="idxs">Indice del capitolo</summary><ol id="idxl"></ol></details>
+</section>
+
+<section id="v-date" class="wrap narrow sec" hidden>
+ <h2>Date</h2>
+ <div class="pills" id="tpills"></div>
+ <div class="game">
+  <h3>Metti in ordine</h3>
+  <p class="mute" style="margin-top:6px">Usa le frecce per mettere gli eventi dal più antico al più recente.</p>
+  <ol class="ord" id="ord"></ol>
+  <div class="row"><button class="btn g" id="ordchk">Controlla</button><button class="btn" id="ordnew">Altri eventi</button></div>
+  <p id="ordres" aria-live="polite" style="margin:14px 0 0"></p>
+ </div>
+ <h3 style="margin:34px 0 16px">Tutti gli eventi</h3>
+ <ol class="tl" id="tl"></ol>
+</section>
+
+<section id="v-quiz" class="wrap narrow sec" hidden>
+ <h2>Quiz libero</h2>
+ <div id="qsetup">
+  <p class="mute" style="margin:10px 0 0">Scegli il capitolo</p>
+  <div class="pills" id="qpills"></div>
+  <p class="mute" style="margin:0 0 8px">Scegli il tipo di quiz</p>
+  <div class="modes" id="qmodes"></div>
+  <p id="qbest"></p>
+  <button class="btn g" id="qgo">Inizia il quiz</button>
+ </div>
+ <div id="qarea" aria-live="polite"></div>
+</section>
+
+<section id="v-carte" class="wrap narrow sec" hidden>
+ <h2>Carte</h2>
+ <div class="pills" id="fpills"></div>
+ <div class="fstat" id="fstat"></div>
+ <div class="fc" id="fc" tabindex="0" role="button" aria-label="Gira la carta"></div>
+ <div class="fbtn"><button class="btn" id="fko" style="background:var(--rs)">Da ripassare</button><button class="btn g" id="fok">La so</button></div>
+ <div class="fbtn2"><button class="btn" id="fprev">Indietro</button><button class="btn" id="fmix">Mescola</button></div>
+</section>
+
+<section id="v-appunti" class="wrap narrow sec ap" hidden>
+ <h2>Appunti completi</h2>
+ <div class="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="cerca" type="search" placeholder="Cerca: Caporetto, 1922, Matteotti…" aria-label="Cerca negli appunti"></div>
+ <p class="mute" id="cnt"></p>
+ <div id="ap"></div>
+</section>
+</main>
+
+<footer><div class="wrap">
+ <p>I tuoi progressi (lezioni completate, risultati dei quiz, errori e carte) restano salvati in questo browser.</p>
+ <button class="btn" id="reset">Azzera i progressi</button>
+</div></footer>
+
+<nav class="tabbar" aria-label="Sezioni">
+ <a href="#home"><svg class="i" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5v8.5a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Home</a>
+ <a href="#lezioni"><svg class="i" viewBox="0 0 24 24"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>Lezioni</a>
+ <a href="#date"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Date</a>
+ <a href="#quiz"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg>Quiz</a>
+ <a href="#carte"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="7" width="13" height="14" rx="2"/><path d="M8 3h11a2 2 0 0 1 2 2v12"/></svg>Carte</a>
+ <a href="#appunti"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Appunti</a>
+</nav>
+
+<script>
+{
+const CH=[
+ {id:'be',n:'La Belle Époque',s:'Belle Époque',r:'1870–1914'},
+ {id:'gm',n:'La Prima guerra mondiale',s:'Prima guerra mondiale',r:'1914–1918'},
+ {id:'rr',n:'La Rivoluzione russa',s:'Rivoluzione russa',r:'1917–1922'},
+ {id:'dg',n:'Il dopoguerra',s:'Dopoguerra',r:'1918–1929'},
+ {id:'fa',n:'Il fascismo',s:'Fascismo',r:'1919–1945'}];
+const CN=Object.fromEntries(CH.map((c,k)=>[c.id,{...c,k:k+1}]));
+
+// Ogni lezione: [capitolo, sezione degli appunti, titolo, testo completo, domande della verifica]
+// Domanda: [testo, risposte (la prima è giusta) oppure true/false, spiegazione]
+const A=`Introduzione`,B=`Il progresso scientifico e tecnologico`,C=`Il nazionalismo e l'imperialismo`,D=`L'Italia e il colonialismo`,G=`La Germania e le rivalità internazionali`,T=`Le tensioni sociali in Italia e in Russia`;
+const G1=`Le cause della guerra e gli schieramenti`,G2=`Lo scoppio della guerra: l'attentato di Sarajevo`,G3=`L'Italia tra neutralismo e interventismo`,G4=`Le caratteristiche della Grande Guerra e le nuove armi`,G5=`Lo svolgimento della Prima guerra mondiale (1915-1918)`;
+const R1=`La Rivoluzione russa e la nascita dell'URSS`,D1=`Il dopoguerra, i trattati di pace e la Società delle Nazioni`,D2=`Il Biennio Rosso, il Biennio Nero e l'ascesa del fascismo`;
+const F1=`La crisi e l'ascesa del fascismo`,F2=`La costruzione della dittatura`,F3=`Consenso ed economia`,F4=`Politica estera e guerra`,F5=`La caduta del fascismo`;
+
+const L=[
+// ================= CAPITOLO 1: BELLE ÉPOQUE =================
+['be',A,`Che cos'è la Belle Époque`,`<p>La Belle Époque è il periodo compreso convenzionalmente tra il <b>1870</b> e il <b>1914</b>, cioè dalla fine della <b>guerra franco-prussiana</b> fino allo scoppio della <b>Prima guerra mondiale</b>.</p>
+<p>Il nome significa <b>«bella epoca»</b> e venne utilizzato soprattutto <b>dopo la guerra</b> per ricordare <b>nostalgicamente</b> un periodo caratterizzato da progresso, sviluppo e fiducia nel futuro.</p>
+<p>È un periodo di grandi trasformazioni <b>scientifiche, tecnologiche, economiche e culturali</b>. Tuttavia, dietro questa apparente tranquillità, si nascondono forti <b>tensioni politiche e sociali</b> che porteranno allo scoppio della Prima guerra mondiale.</p>`,[
+[`Fra quali anni si colloca convenzionalmente la Belle Époque?`,[`1870–1914`,`1848–1870`,`1900–1918`,`1914–1929`],`Dalla fine della guerra franco-prussiana allo scoppio della Prima guerra mondiale.`],
+[`Perché il periodo si chiama «Belle Époque»?`,[`Fu chiamato così dopo la guerra, ricordandolo con nostalgia`,`Era il nome ufficiale scelto dai governi europei`,`Lo scelsero i fratelli Lumière nel 1895`,`Deriva dal nome di un trattato di pace`],`Il nome fu usato soprattutto dopo la guerra, con nostalgia.`],
+[`Dietro la tranquillità della Belle Époque si nascondono forti tensioni politiche e sociali.`,true,`Sono queste tensioni che porteranno alla Prima guerra mondiale.`]]],
+['be',B,`Darwin e la teoria dell'evoluzione`,`<p>Durante la Belle Époque si verificano numerose scoperte scientifiche e invenzioni che cambiano profondamente la vita quotidiana.</p>
+<p>Una delle teorie scientifiche più importanti è quella di <b>Charles Darwin</b>, che nel <b>1859</b> pubblica <b>L'origine delle specie</b>, introducendo la teoria dell'<b>evoluzione</b> attraverso la <b>selezione naturale</b> (<b>darwinismo</b>).</p>
+<p>Il darwinismo sostiene che le specie viventi <b>si evolvono nel tempo</b> e si contrappone alla concezione tradizionale (<b>creazionismo</b>), secondo cui tutte le specie sarebbero state create da Dio nella loro forma attuale.</p>
+<p>Questa teoria mette in discussione alcune convinzioni tradizionali sull'origine della vita e sull'uomo.</p>`,[
+[`Chi pubblica «L'origine delle specie» nel 1859?`,[`Charles Darwin`,`Alfred Nobel`,`Thomas Edison`,`Nikola Tesla`],`Darwin introduce l'evoluzione per selezione naturale.`],
+[`A quale concezione si contrappone il darwinismo?`,[`Creazionismo`,`Imperialismo`,`Nazionalismo`,`Militarismo`],`Il creazionismo sostiene che le specie siano state create da Dio nella forma attuale.`],
+[`Secondo il darwinismo le specie restano uguali nel tempo.`,false,`Il darwinismo sostiene che le specie si evolvono nel tempo, per selezione naturale.`]]],
+['be',B,`L'energia elettrica e la guerra delle correnti`,`<p>Un'altra grande trasformazione riguarda l'utilizzo dell'<b>energia elettrica</b>. Due personaggi fondamentali sono:</p>
+<ul><li><b>Thomas Edison</b>, che sviluppa e promuove i sistemi a <b>corrente continua</b>.</li>
+<li><b>Nikola Tesla</b>, che contribuisce allo sviluppo della <b>corrente alternata</b>, più efficace per trasportare l'elettricità su lunghe distanze.</li></ul>
+<p>Si verifica quindi la cosiddetta <b>guerra delle correnti</b>, una competizione tra i due sistemi, nella quale finirà per affermarsi soprattutto la <b>corrente alternata</b> per la distribuzione elettrica.</p>
+<p>L'elettricità permette di illuminare le città, alimentare le industrie e migliorare i trasporti pubblici, come i <b>tram elettrici</b>.</p>`,[
+[`Chi sviluppa e promuove la corrente continua?`,[`Thomas Edison`,`Nikola Tesla`,`Guglielmo Marconi`,`Alfred Nobel`],`Tesla invece contribuisce alla corrente alternata.`],
+[`Nella guerra delle correnti si afferma soprattutto la corrente continua.`,false,`Vince la corrente alternata, più efficace sulle lunghe distanze.`],
+[`Quale mezzo di trasporto pubblico migliora grazie all'elettricità?`,[`Il tram elettrico`,`La nave a vapore`,`La carrozza a cavalli`,`Il dirigibile`],`L'elettricità illumina le città, alimenta le industrie e i tram.`]]],
+['be',B,`Le altre invenzioni e Alfred Nobel`,`<p>Tra le altre invenzioni e innovazioni ricordiamo:</p>
+<ul><li>L'<b>automobile</b>, grazie allo sviluppo del <b>motore a scoppio</b>.</li>
+<li>L'<b>aereo</b>, con il primo volo controllato e motorizzato dei <b>fratelli Wright</b> nel <b>1903</b>.</li>
+<li>Il <b>cinema</b>, nato nel <b>1895</b> grazie ai <b>fratelli Lumière</b>.</li>
+<li>La <b>radio</b> e la <b>telegrafia senza fili</b>, sviluppate anche grazie a <b>Guglielmo Marconi</b>.</li>
+<li>Il <b>telefono</b>, che si diffonde progressivamente.</li>
+<li>I progressi della <b>medicina</b> e della ricerca scientifica.</li></ul>
+<p>Ricordiamo anche <b>Alfred Nobel</b>, inventore della <b>dinamite</b> nel <b>1867</b>. La dinamite viene utilizzata per le opere industriali e minerarie, ma trova applicazione anche in ambito <b>militare</b>.</p>
+<p>Nobel diventerà famoso anche per aver istituito i <b>premi Nobel</b>, come una sorta di distrazione dall'invenzione della dinamite.</p>`,[
+[`Chi compie il primo volo controllato e motorizzato, e quando?`,[`I fratelli Wright, nel 1903`,`I fratelli Lumière, nel 1895`,`Guglielmo Marconi, nel 1903`,`Thomas Edison, nel 1900`],`I Lumière inventano invece il cinema nel 1895.`],
+[`Il cinema nasce nel 1895 grazie a…`,[`I fratelli Lumière`,`I fratelli Wright`,`Nikola Tesla`,`Alfred Nobel`],`Anno e nome da ricordare insieme: 1895, Lumière.`],
+[`Grazie a chi si sviluppano la radio e la telegrafia senza fili?`,[`Guglielmo Marconi`,`Thomas Edison`,`Charles Darwin`,`Otto von Bismarck`],`Marconi è uno dei protagonisti della radio.`],
+[`Che cosa inventa Alfred Nobel nel 1867?`,[`La dinamite`,`Il telefono`,`Il motore a scoppio`,`La radio`],`Poi istituisce i premi Nobel.`]]],
+['be',B,`La società di massa`,`<p>Tutte queste innovazioni modificano la società: le città diventano più moderne, i trasporti più veloci, le comunicazioni più semplici e la produzione industriale aumenta.</p>
+<p>Si sviluppa progressivamente una <b>società di massa</b>, nella quale un numero sempre maggiore di persone partecipa alla vita economica, politica e culturale.</p>
+<p>Il progresso, tuttavia, <b>non coinvolge tutti allo stesso modo</b>: mentre la <b>borghesia</b> beneficia maggiormente delle nuove opportunità, molti <b>operai</b> continuano a vivere in condizioni difficili.</p>`,[
+[`Che cos'è la società di massa?`,[`Una società in cui sempre più persone partecipano alla vita economica, politica e culturale`,`Una società dove comandano solo i nobili`,`Una società solo agricola`,`L'insieme degli operai in sciopero`],`Si sviluppa grazie alle innovazioni della Belle Époque.`],
+[`Il progresso della Belle Époque migliora allo stesso modo la vita di tutti.`,false,`La borghesia ne beneficia di più; molti operai vivono ancora in condizioni difficili.`]]],
+['be',C,`Nazionalismo e patriottismo`,`<p>Accanto al progresso si sviluppano forti tensioni politiche e internazionali.</p>
+<p>È importante distinguere il patriottismo dal nazionalismo:</p>
+<div class="duo"><div><h4>Patriottismo</h4><p>Il patriottismo è l'amore e l'attaccamento verso la propria patria.</p></div><div><h4>Nazionalismo</h4><p>Il nazionalismo è un'ideologia che esalta la propria nazione, considerandola spesso <b>superiore</b> alle altre.</p></div></div>
+<p>Il nazionalismo può trasformarsi in un sentimento <b>aggressivo</b>, alimentando rivalità e ostilità tra i popoli.</p>
+<p>Si diffondono anche il <b>militarismo</b>, il <b>razzismo</b> e il desiderio di <b>espansione territoriale</b>.</p>`,[
+[`Il nazionalismo, a differenza del patriottismo…`,[`esalta la propria nazione e spesso la ritiene superiore alle altre`,`è il semplice amore per la propria patria`,`rifiuta qualsiasi espansione territoriale`,`nasce dopo la Prima guerra mondiale`],`Il patriottismo è attaccamento alla patria; il nazionalismo è un'ideologia di superiorità.`],
+[`Che cosa si diffonde insieme al nazionalismo?`,[`Militarismo, razzismo e desiderio di espansione`,`Pacifismo e disarmo`,`Socialismo e sindacati`,`Democrazia e autodeterminazione`],`Il nazionalismo può diventare aggressivo e alimentare rivalità tra i popoli.`]]],
+['be',C,`L'imperialismo e la spartizione dell'Africa`,`<p>Un fenomeno fondamentale è l'<b>imperialismo</b>, cioè la volontà delle grandi potenze di conquistare territori, soprattutto in <b>Africa</b> e in <b>Asia</b>, per ottenere:</p>
+<ul><li><b>materie prime</b>,</li><li><b>nuovi mercati</b>,</li><li><b>prestigio politico</b>,</li><li>e <b>controllo delle rotte commerciali</b>.</li></ul>
+<p>Le principali potenze europee partecipano alla <b>spartizione coloniale dell'Africa</b>.</p>
+<p>Un evento importante è la <b>Conferenza di Berlino del 1884-1885</b>, organizzata dal cancelliere tedesco <b>Otto von Bismarck</b>, durante la quale le potenze europee stabiliscono le regole per la spartizione e l'occupazione dei territori africani, <b>senza coinvolgere le popolazioni locali</b>.</p>
+<p class="nb"><strong>Attenzione</strong>Da non confondere con il <b>Congresso di Berlino del 1878</b>, che riguardava invece soprattutto la <b>questione balcanica</b>.</p>`,[
+[`Quale di questi NON è un obiettivo dell'imperialismo?`,[`Dare l'indipendenza alle colonie`,`Ottenere materie prime`,`Trovare nuovi mercati`,`Controllare le rotte commerciali`],`Gli obiettivi sono materie prime, mercati, prestigio politico e rotte commerciali.`],
+[`Chi organizza la Conferenza di Berlino del 1884–1885?`,[`Otto von Bismarck`,`Guglielmo II`,`Menelik II`,`Woodrow Wilson`],`Il cancelliere tedesco Bismarck.`],
+[`A che cosa serve la Conferenza di Berlino del 1884–1885?`,[`A fissare le regole per spartire l'Africa`,`A risolvere la questione balcanica`,`A chiudere la guerra franco-prussiana`,`A creare la Triplice Alleanza`],`Le popolazioni africane non vengono coinvolte.`],
+[`Il Congresso di Berlino del 1878 riguardava la spartizione dell'Africa.`,false,`Il Congresso del 1878 riguarda la questione balcanica; la Conferenza del 1884–85 riguarda l'Africa.`]]],
+['be',D,`L'Italia coloniale e la battaglia di Adua`,`<p>Anche l'Italia, pur essendo una potenza <b>meno industrializzata</b> rispetto a Gran Bretagna, Francia e Germania, vuole costruire un proprio impero coloniale.</p>
+<p>Conquista l'<b>Eritrea</b> e la <b>Somalia</b> e cerca di espandersi in <b>Etiopia</b>, allora chiamata anche <b>Abissinia</b>.</p>
+<p>L'imperatore etiope <b>Menelik II</b> organizza la resistenza contro gli italiani.</p>
+<p>Il <b>1° marzo 1896</b>, nella <b>battaglia di Adua</b>, l'esercito italiano viene <b>sconfitto</b> dagli etiopi. Si tratta di una grave umiliazione per l'Italia, che è costretta a riconoscere l'<b>indipendenza dell'Etiopia</b>.</p>
+<p class="nb"><strong>Da ricordare</strong>È importante ricordare che gli etiopi riuscirono a difendere la propria indipendenza e a sconfiggere più volte i tentativi italiani di conquista.</p>
+<p>L'Italia riprenderà il progetto coloniale sull'Etiopia soltanto durante il <b>fascismo</b>: nel <b>1935</b> Mussolini ordinerà l'invasione e nel <b>1936</b> proclamerà la nascita dell'<b>Impero italiano</b>, presentandolo come un ritorno alla grandezza dell'antica Roma. Questo avvenimento è <b>successivo</b> alla Prima guerra mondiale.</p>`,[
+[`Quali colonie conquista l'Italia prima di Adua?`,[`Eritrea e Somalia`,`Libia e Albania`,`Etiopia e Libia`,`Dalmazia e Istria`],`Poi cerca di espandersi in Etiopia (Abissinia).`],
+[`Come veniva chiamata anche l'Etiopia?`,[`Abissinia`,`Eritrea`,`Manciuria`,`Dalmazia`],`Il suo imperatore era Menelik II.`],
+[`Che cosa succede ad Adua il 1° marzo 1896?`,[`L'Italia è sconfitta dall'Etiopia di Menelik II`,`L'Italia conquista l'Etiopia`,`L'Italia conquista l'Eritrea`,`L'Etiopia perde l'indipendenza`],`L'Italia deve riconoscere l'indipendenza dell'Etiopia.`],
+[`Quando l'Italia riprende il progetto di conquistare l'Etiopia?`,[`Durante il fascismo, nel 1935–1936`,`Subito dopo Adua, nel 1897`,`Durante la Prima guerra mondiale`,`Mai più`],`Mussolini invade l'Etiopia nel 1935 e proclama l'Impero nel 1936.`]]],
+['be',G,`La Germania e la Weltpolitik`,`<p>Nel <b>1871</b> nasce il <b>Secondo Reich</b>, cioè il secondo Impero tedesco, inizialmente guidato dall'imperatore <b>Guglielmo I</b>. Dal <b>1888</b> sale al trono <b>Guglielmo II</b>.</p>
+<p>La Germania diventa rapidamente una grande <b>potenza industriale e militare</b>. Guglielmo II porta avanti una politica estera aggressiva, chiamata <b>Weltpolitik</b>, con l'obiettivo di aumentare il prestigio e l'influenza tedesca nel mondo.</p>
+<p>La Germania rafforza l'<b>esercito</b> e la <b>marina</b>, cerca nuove <b>colonie</b> e compete soprattutto con la <b>Gran Bretagna</b> e la <b>Francia</b>.</p>`,[
+[`Chi guida il Secondo Reich quando nasce nel 1871?`,[`Guglielmo I`,`Guglielmo II`,`Bismarck`,`Francesco Ferdinando`],`Dal 1888 sale al trono Guglielmo II.`],
+[`Che cos'è la Weltpolitik?`,[`La politica estera aggressiva di Guglielmo II`,`La politica coloniale italiana in Africa`,`Il piano di pace di Wilson`,`L'alleanza tra Francia e Russia`],`Obiettivo: aumentare prestigio e influenza tedesca nel mondo.`],
+[`Con chi compete soprattutto la Germania?`,[`Con la Gran Bretagna e la Francia`,`Con l'Italia e la Spagna`,`Con il Giappone e la Cina`,`Con gli Stati Uniti`],`Rafforza esercito e marina e cerca nuove colonie.`]]],
+['be',G,`La guerra russo-giapponese`,`<p>Anche in Asia si sviluppano rivalità imperialistiche. <b>Russia</b> e <b>Giappone</b> si contendono il controllo della <b>Manciuria</b> e della <b>Corea</b>.</p>
+<p>Tra il <b>1904</b> e il <b>1905</b> scoppia la <b>guerra russo-giapponese</b>, che termina con la vittoria del <b>Giappone</b>.</p>
+<p>La sconfitta provoca una grave crisi in Russia e contribuisce alla <b>rivoluzione del 1905</b>.</p>`,[
+[`Per quali territori combattono Russia e Giappone?`,[`Manciuria e Corea`,`Alsazia e Lorena`,`Trento e Trieste`,`Eritrea e Somalia`],`La guerra russo-giapponese è del 1904–1905.`],
+[`Chi vince la guerra russo-giapponese del 1904–1905?`,[`Il Giappone`,`La Russia`,`La Cina`,`Nessuno, finisce senza vincitori`],`La sconfitta contribuisce alla rivoluzione russa del 1905.`]]],
+['be',T,`Le tensioni sociali in Italia`,`<p>In Italia, nel <b>1898</b>, scoppiano a <b>Milano</b> manifestazioni popolari contro l'aumento del <b>prezzo del pane</b> e le difficili condizioni economiche.</p>
+<p>Il generale <b>Bava Beccaris</b> ordina di reprimere le proteste utilizzando anche i <b>cannoni</b> contro la folla, provocando numerose vittime.</p>
+<p>Il <b>29 luglio 1900</b>, a <b>Monza</b>, il re <b>Umberto I</b> viene assassinato dall'anarchico <b>Gaetano Bresci</b>, che vuole vendicare le vittime della repressione di Milano.</p>
+<p>Gli succede <b>Vittorio Emanuele III</b>.</p>`,[
+[`Perché nel 1898 scoppiano proteste a Milano?`,[`Per l'aumento del prezzo del pane`,`Per la sconfitta di Adua`,`Contro l'entrata in guerra`,`Per l'assassinio del re`],`Bava Beccaris le reprime usando i cannoni contro la folla.`],
+[`Chi uccide il re Umberto I a Monza nel 1900?`,[`Gaetano Bresci`,`Gavrilo Princip`,`Bava Beccaris`,`Pietro Badoglio`],`Bresci è un anarchico che vuole vendicare le vittime di Milano del 1898.`],
+[`Chi succede a Umberto I?`,[`Vittorio Emanuele III`,`Vittorio Emanuele II`,`Guglielmo II`,`Umberto II`],`Sarà il re anche durante il fascismo.`]]],
+['be',T,`La Russia e la rivoluzione del 1905`,`<p>Anche la Russia attraversa una grave crisi. È un Paese molto <b>arretrato</b>, prevalentemente <b>agricolo</b>, con caratteristiche ancora <b>feudali</b>:</p>
+<ul><li>la maggioranza della popolazione è costituita da <b>contadini</b>,</li>
+<li>le terre sono concentrate nelle mani dei <b>grandi proprietari</b></li>
+<li>e il potere politico è nelle mani dello zar <b>Nicola II</b>, che governa in modo <b>assolutistico</b>.</li></ul>
+<p>Nel <b>1905</b>, dopo la sconfitta contro il Giappone, scoppia una <b>rivoluzione</b>. Il <b>22 gennaio 1905</b>, durante la cosiddetta <b>Domenica di sangue</b>, l'esercito reprime violentemente una manifestazione pacifica di operai a <b>San Pietroburgo</b>.</p>
+<p>Seguono scioperi, rivolte contadine e ammutinamenti militari. Lo zar è costretto a concedere alcune riforme, tra cui la creazione della <b>Duma</b>, un'assemblea rappresentativa.</p>
+<p>Tuttavia, la rivoluzione <b>fallisce</b> nel suo obiettivo principale perché il potere dello zar rimane sostanzialmente intatto.</p>`,[
+[`Che cosa accade nella «Domenica di sangue»?`,[`L'esercito reprime operai pacifici a San Pietroburgo nel 1905`,`Gli austriaci sfondano a Caporetto`,`I bolscevichi prendono il potere nel 1917`,`Bava Beccaris spara sulla folla a Milano`],`È il 22 gennaio 1905.`],
+[`Che cos'è la Duma?`,[`Un'assemblea rappresentativa concessa dallo zar nel 1905`,`Un consiglio di operai e soldati`,`La polizia segreta dello zar`,`Il partito di Lenin`],`Il potere dello zar però resta intatto.`],
+[`La rivoluzione russa del 1905 riesce a togliere il potere allo zar.`,false,`Fallisce: il potere dello zar resta sostanzialmente intatto.`]]],
+['be',T,`Menscevichi e bolscevichi`,`<p>All'interno del movimento socialista russo si distinguono due correnti:</p>
+<div class="duo"><div><h4>Menscevichi</h4><p>Sostengono una rivoluzione <b>graduale</b>, preceduta da una fase democratica e borghese.</p></div><div><h4>Bolscevichi</h4><p>Guidati da <b>Lenin</b>, vogliono una rivoluzione guidata da un <b>partito rivoluzionario organizzato e disciplinato</b>.</p></div></div>
+<p>Questa divisione sarà fondamentale nel <b>1917</b>.</p>`,[
+[`Che cosa vogliono i menscevichi?`,[`Una rivoluzione graduale preceduta da una fase democratica e borghese`,`Una rivoluzione guidata da un partito disciplinato`,`Il ritorno dello zar`,`L'alleanza con il Giappone`],`I bolscevichi di Lenin vogliono invece un partito rivoluzionario organizzato.`],
+[`Chi guida i bolscevichi?`,[`Lenin`,`Nicola II`,`Guglielmo II`,`Bismarck`],`I bolscevichi vogliono un partito rivoluzionario organizzato e disciplinato.`]]],
+// ================= CAPITOLO 2: PRIMA GUERRA MONDIALE =================
+['gm',G1,`Le cause della guerra`,`<p>La Prima guerra mondiale, chiamata anche <b>Grande Guerra</b>, <b>Guerra di Massa</b>, <b>Guerra delle Trincee</b>, scoppia nel <b>1914</b> ed è il risultato delle tensioni accumulate durante la Belle Époque.</p>
+<p>Le cause principali sono:</p>
+<ul><li><b>Nazionalismo</b>: ogni nazione esalta la propria superiorità.</li>
+<li><b>Imperialismo</b>: le potenze competono per conquistare colonie e territori.</li>
+<li><b>Militarismo</b>: gli Stati aumentano le spese militari e rafforzano gli eserciti.</li>
+<li><b>Rivalità economiche</b>: soprattutto tra <b>Germania e Gran Bretagna</b>.</li>
+<li><b>Revanscismo francese</b>: la Francia vuole recuperare <b>Alsazia e Lorena</b>, perse contro la Germania nel <b>1871</b>.</li>
+<li><b>Questione balcanica</b>: <b>Serbia</b>, <b>Austria-Ungheria</b> e <b>Russia</b> si contendono l'influenza sui Balcani.</li></ul>`,[
+[`Quale di questi NON è un nome della Prima guerra mondiale?`,[`Guerra lampo`,`Grande Guerra`,`Guerra di massa`,`Guerra delle trincee`],`È chiamata Grande Guerra, Guerra di massa, Guerra delle trincee.`],
+[`Che cosa vuole il revanscismo francese?`,[`Riprendere Alsazia e Lorena`,`Conquistare colonie in Asia`,`Controllare i Balcani`,`Vendicare la sconfitta di Adua`],`La Francia le aveva perse con la Germania nel 1871.`],
+[`Tra quali Paesi ci sono soprattutto rivalità economiche?`,[`Germania e Gran Bretagna`,`Italia e Francia`,`Russia e Giappone`,`Serbia e Bulgaria`],`È una delle cause della guerra.`],
+[`Chi si contende l'influenza sui Balcani?`,[`Serbia, Austria-Ungheria e Russia`,`Francia, Italia e Germania`,`Gran Bretagna e Giappone`,`Turchia e Stati Uniti`],`È la questione balcanica.`]]],
+['gm',G1,`Le due alleanze`,`<p>L'Europa è divisa in due grandi alleanze:</p>
+<div class="duo"><div><h4>Triplice Alleanza (1882)</h4><ul><li>Germania.</li><li>Austria-Ungheria.</li><li>Italia.</li></ul></div><div><h4>Triplice Intesa (completata nel 1907)</h4><ul><li>Francia.</li><li>Gran Bretagna.</li><li>Russia.</li></ul></div></div>`,[
+[`Quali Paesi formano la Triplice Alleanza del 1882?`,[`Germania, Austria-Ungheria, Italia`,`Francia, Gran Bretagna, Russia`,`Germania, Austria-Ungheria, Impero ottomano`,`Italia, Francia, Gran Bretagna`],`La Triplice Intesa invece è Francia, Gran Bretagna, Russia.`],
+[`Quando si completa la Triplice Intesa?`,[`1907`,`1882`,`1914`,`1871`],`Francia, Gran Bretagna e Russia.`]]],
+['gm',G2,`L'attentato di Sarajevo`,`<p>La causa <b>occasionale</b> della guerra è l'<b>attentato di Sarajevo</b> del <b>28 giugno 1914</b>.</p>
+<p>Quel giorno l'arciduca <b>Francesco Ferdinando d'Asburgo</b>, erede al trono dell'Impero austro-ungarico, viene assassinato insieme alla moglie <b>Sofia</b> durante una visita ufficiale a Sarajevo.</p>
+<p class="nb"><strong>Curiosità</strong>Coincidenza, poiché lo studente sbaglia luogo ma anche arciduca e moglie si fermano con la macchina per sbaglio proprio davanti a lui.</p>
+<p>L'attentatore è <b>Gavrilo Princip</b>, uno studente nazionalista serbo-bosniaco legato agli ambienti irredentisti slavi.</p>
+<p>L'Austria-Ungheria accusa la <b>Serbia</b> di essere coinvolta nell'attentato e le invia un <b>ultimatum</b> molto duro. Dopo il rifiuto serbo di accettarne tutte le condizioni, il <b>28 luglio 1914</b> l'Austria-Ungheria <b>dichiara guerra alla Serbia</b>.</p>
+<p>Il <b>sistema delle alleanze</b> entra in funzione e il conflitto si estende rapidamente.</p>`,[
+[`Quando avviene l'attentato di Sarajevo?`,[`28 giugno 1914`,`28 luglio 1914`,`24 maggio 1915`,`11 novembre 1918`],`Il 28 luglio 1914 l'Austria-Ungheria dichiara guerra alla Serbia.`],
+[`Chi viene ucciso a Sarajevo?`,[`L'arciduca Francesco Ferdinando e la moglie Sofia`,`Il re Umberto I`,`Lo zar Nicola II`,`L'imperatore Guglielmo II`],`Francesco Ferdinando era l'erede al trono austro-ungarico.`],
+[`Chi uccide Francesco Ferdinando?`,[`Gavrilo Princip`,`Gaetano Bresci`,`Lenin`,`Giacomo Matteotti`],`Uno studente nazionalista serbo-bosniaco.`],
+[`Qual è la causa occasionale della Prima guerra mondiale?`,[`L'attentato di Sarajevo`,`La battaglia di Adua`,`La rivoluzione russa`,`Il Patto di Londra`],`Le cause profonde sono nazionalismo, imperialismo, militarismo, rivalità economiche, revanscismo, questione balcanica.`]]],
+['gm',G2,`I due schieramenti`,`<p>Nel <b>novembre 1914</b> entra in guerra anche l'<b>Impero ottomano</b> a fianco della Germania e dell'Austria-Ungheria. Nell'<b>agosto</b> dello stesso anno era entrato in guerra il <b>Giappone</b> a fianco dell'Intesa.</p>
+<p>Si formano così due schieramenti:</p>
+<div class="duo"><div><h4>Imperi centrali</h4><p>La Triplice Alleanza si evolve in una coalizione di imperi centrali: <b>Germania</b>, <b>Austria-Ungheria</b> e <b>Impero ottomano</b>; successivamente si aggiunge la <b>Bulgaria</b>.</p></div><div><h4>Intesa</h4><p>Intesa: <b>Serbia</b>, <b>Russia</b>, <b>Francia</b>, <b>Gran Bretagna</b> e <b>Giappone</b>; successivamente si aggiungeranno <b>Italia</b> e <b>Stati Uniti</b>.</p></div></div>
+<p>L'Italia, pur appartenendo alla Triplice Alleanza, inizialmente rimane <b>neutrale</b>.</p>`,[
+[`Chi entra in guerra nell'agosto 1914 a fianco dell'Intesa?`,[`Il Giappone`,`Gli Stati Uniti`,`L'Italia`,`La Bulgaria`],`L'Impero ottomano entra invece a novembre con gli Imperi centrali.`],
+[`Quale Paese si aggiunge in seguito agli Imperi centrali?`,[`La Bulgaria`,`La Serbia`,`Il Giappone`,`La Grecia`],`Imperi centrali: Germania, Austria-Ungheria, Impero ottomano, poi Bulgaria.`],
+[`Allo scoppio della guerra l'Italia combatte subito con la Germania.`,false,`L'Italia, pur nella Triplice Alleanza, resta neutrale e nel 1915 entra con l'Intesa.`]]],
+['gm',G3,`Neutralisti e interventisti`,`<p>Quando scoppia la guerra, nel <b>1914</b>, in Italia si sviluppa un forte dibattito tra <b>neutralisti</b> e <b>interventisti</b>.</p>
+<div class="duo"><div><h4>Neutralisti</h4><p>I neutralisti sono contrari all'ingresso in guerra. Tra loro troviamo <b>Giovanni Giolitti</b>, molti <b>cattolici</b>, <b>socialisti</b> e una parte della popolazione.</p></div><div><h4>Interventisti</h4><p>Gli interventisti vogliono invece che l'Italia partecipi al conflitto. Tra loro troviamo <b>nazionalisti</b>, <b>irredentisti</b>, alcuni democratici e intellettuali come <b>Gabriele D'Annunzio</b>.</p></div></div>
+<p>Gli <b>irredentisti</b> vogliono conquistare le cosiddette <b>terre irredente</b>, cioè <b>Trento e Trieste</b>, ancora sotto il dominio austro-ungarico.</p>`,[
+[`Chi di questi è un neutralista?`,[`Giovanni Giolitti`,`Gabriele D'Annunzio`,`Gli irredentisti`,`I nazionalisti`],`Neutralisti: Giolitti, molti cattolici, socialisti.`],
+[`Quali sono le «terre irredente»?`,[`Trento e Trieste`,`Alsazia e Lorena`,`Dalmazia e Fiume`,`Eritrea e Somalia`],`Erano ancora sotto l'Austria-Ungheria.`],
+[`Gabriele D'Annunzio è un interventista.`,true,`Con nazionalisti, irredentisti e alcuni democratici.`]]],
+['gm',G3,`Mussolini diventa interventista`,`<p>Un personaggio fondamentale è <b>Benito Mussolini</b>, inizialmente <b>socialista</b> e direttore del giornale <b>Avanti!</b>, organo del Partito Socialista Italiano.</p>
+<p>All'inizio è <b>contrario</b> alla guerra, ma nel <b>1914</b> cambia posizione e diventa <b>interventista</b>. Per questa scelta viene <b>espulso dal Partito Socialista</b> e fonda il giornale <b>Il Popolo d'Italia</b>, attraverso il quale sostiene l'entrata in guerra.</p>
+<p>Il suo passaggio all'interventismo rappresenta una trasformazione politica importante: Mussolini si allontana dal socialismo e si avvicina a posizioni <b>nazionaliste</b> e interventiste.</p>`,[
+[`Di quale giornale era direttore Mussolini quando era socialista?`,[`Avanti!`,`Il Popolo d'Italia`,`Corriere della Sera`,`L'Unità`],`Avanti! era l'organo del Partito Socialista Italiano.`],
+[`Che cosa fa Mussolini quando diventa interventista nel 1914?`,[`È espulso dal PSI e fonda «Il Popolo d'Italia»`,`Diventa direttore dell'«Avanti!»`,`Fonda il Partito comunista`,`Entra nel governo Giolitti`],`Si allontana dal socialismo verso il nazionalismo.`]]],
+['gm',G3,`L'Italia entra in guerra`,`<ul><li>Nel <b>maggio 1915</b> si verificano le <b>radiose giornate di maggio</b>, manifestazioni interventiste che esercitano una forte pressione sul governo.</li>
+<li>Il <b>26 aprile 1915</b> viene firmato <b>segretamente</b> il <b>Patto di Londra</b>, con il quale l'Italia si impegna a entrare in guerra a fianco dell'<b>Intesa</b> in cambio di <b>promesse territoriali</b>.</li>
+<li>Il <b>24 maggio 1915</b> l'Italia entra ufficialmente in guerra contro l'<b>Austria-Ungheria</b>.</li></ul>
+<p class="nb"><strong>In ordine di data</strong>26 aprile 1915 Patto di Londra → maggio 1915 radiose giornate → 24 maggio 1915 entrata in guerra.</p>`,[
+[`Che cos'è il Patto di Londra del 26 aprile 1915?`,[`Un accordo segreto: l'Italia combatterà con l'Intesa per promesse territoriali`,`L'alleanza tra Italia e Germania`,`La pace tra Italia e Austria`,`Il trattato che chiude la guerra`],`Le promesse non mantenute porteranno alla «vittoria mutilata».`],
+[`Che cosa sono le «radiose giornate di maggio»?`,[`Manifestazioni interventiste del maggio 1915`,`Le prime vittorie italiane sull'Isonzo`,`Le feste per la fine della guerra`,`Gli scioperi del Biennio rosso`],`Fanno pressione sul governo per entrare in guerra.`],
+[`Quando l'Italia entra in guerra?`,[`24 maggio 1915`,`28 luglio 1914`,`26 aprile 1915`,`6 aprile 1917`],`Contro l'Austria-Ungheria.`]]],
+['gm',G4,`Le caratteristiche della Grande Guerra`,`<p>La Prima guerra mondiale si trasforma rapidamente in una guerra <b>lunga, lenta e sanguinosa</b>, molto diversa dalle guerre precedenti.</p>
+<p>La caratteristica principale è la <b>guerra di trincea</b>: i soldati combattono all'interno di lunghi fossati scavati nel terreno, dove trascorrono mesi in condizioni terribili, tra fango, freddo, fame, malattie, topi e bombardamenti.</p>
+<p>Gli attacchi consistono spesso nell'uscire dalle trincee e attraversare il terreno aperto per raggiungere quelle nemiche, esponendosi al fuoco delle mitragliatrici e dell'artiglieria.</p>
+<p>La guerra diventa una <b>guerra di logoramento</b>: gli eserciti cercano di consumare le risorse e le forze dell'avversario.</p>
+<p>È anche una <b>guerra di massa</b>, perché coinvolge milioni di soldati e intere popolazioni. Le industrie vengono convertite alla <b>produzione bellica</b> e le <b>donne</b> assumono un ruolo importante nelle fabbriche, sostituendo gli uomini partiti per il fronte.</p>
+<p>La guerra viene raccontata attraverso giornali, fotografie, manifesti e <b>propaganda</b>, diventando anche un fenomeno <b>mediatico</b>.</p>`,[
+[`Che cosa significa «guerra di logoramento»?`,[`Consumare le risorse e le forze del nemico`,`Avanzare rapidamente nel territorio nemico`,`Combattere solo per mare`,`Evitare le vittime civili`],`Ne sono simbolo Verdun e la Somme.`],
+[`Perché la Prima guerra mondiale è una «guerra di massa»?`,[`Coinvolge milioni di soldati e intere popolazioni`,`Si combatte solo nelle città`,`La combattono solo eserciti professionali`,`Dura pochi giorni`],`Le industrie producono per la guerra e le donne lavorano in fabbrica.`],
+[`Durante la guerra le donne sostituiscono gli uomini nelle fabbriche.`,true,`Gli uomini sono partiti per il fronte.`]]],
+['gm',G4,`Le nuove armi`,`<p>Si sviluppano nuove armi e tecnologie:</p>
+<ul><li><b>Sottomarini</b>: utilizzati soprattutto dai <b>tedeschi</b> per attaccare le navi nemiche e i rifornimenti.</li>
+<li><b>Carri armati</b>: introdotti dagli <b>inglesi</b> nel <b>1916</b> per superare trincee e ostacoli.</li>
+<li><b>Gas tossici</b>: utilizzati per colpire i soldati nemici (hanno conseguenze talmente letali che verranno <b>proibiti</b> nella guerra).</li>
+<li><b>Maschere antigas</b>: distribuite per proteggersi dai gas.</li>
+<li><b>Mitragliatrici e artiglieria pesante</b>: provocano moltissime vittime.</li>
+<li><b>Aerei</b>: utilizzati per la ricognizione, i combattimenti e i bombardamenti.</li></ul>
+<p>La guerra diventa sempre più <b>tecnologica e distruttiva</b>.</p>`,[
+[`Chi usa soprattutto i sottomarini?`,[`I tedeschi`,`Gli italiani`,`I russi`,`I serbi`],`Per attaccare navi nemiche e rifornimenti.`],
+[`Chi introduce i carri armati, e quando?`,[`Gli inglesi, nel 1916`,`I tedeschi, nel 1914`,`Gli italiani, nel 1917`,`Gli americani, nel 1918`],`Servivano a superare trincee e ostacoli.`],
+[`I gas tossici sono così letali che verranno proibiti in guerra.`,true,`Per proteggersi si usano le maschere antigas.`]]],
+['gm',G5,`1915-1916: la guerra di logoramento`,`<p>Nel <b>1915</b> l'Italia combatte sul <b>fronte alpino</b> e lungo il fiume <b>Isonzo</b>, guidata dal generale <b>Luigi Cadorna</b>. Le offensive italiane provocano moltissime vittime senza ottenere risultati decisivi.</p>
+<p>Nel <b>1916</b>, sul fronte occidentale, si combattono le sanguinose battaglie di <b>Verdun</b> e della <b>Somme</b>, esempi della guerra di logoramento.</p>
+<p>Sul fronte italiano, nel <b>maggio 1916</b>, l'Austria-Ungheria lancia la <b>Strafexpedition</b> (<b>spedizione punitiva</b>) per punire l'Italia per aver abbandonato la Triplice Alleanza. L'offensiva viene fermata dagli italiani, ma causa numerose perdite.</p>`,[
+[`Lungo quale fiume combatte l'Italia nel 1915?`,[`Isonzo`,`Piave`,`Po`,`Tevere`],`Guidata dal generale Luigi Cadorna.`],
+[`Dove e quando si combattono Verdun e la Somme?`,[`Sul fronte occidentale, nel 1916`,`Sul fronte italiano, nel 1917`,`Sul fronte orientale, nel 1915`,`Nei Balcani, nel 1918`],`Esempi della guerra di logoramento.`],
+[`Che cos'è la Strafexpedition?`,[`L'offensiva austriaca del 1916 per punire l'Italia`,`Un'offensiva italiana sull'Isonzo`,`La spedizione tedesca in Russia`,`Il piano di pace americano`],`«Spedizione punitiva» per l'abbandono della Triplice Alleanza.`]]],
+['gm',G5,`1917: la Rivoluzione russa e l'ingresso degli Stati Uniti`,`<p>Nel <b>febbraio 1917</b> scoppia una rivoluzione in Russia che porta all'<b>abdicazione dello zar Nicola II</b>. Il governo provvisorio decide di continuare la guerra, ma nell'<b>ottobre 1917</b> <b>Lenin</b> e i <b>bolscevichi</b> rovesciano il governo e prendono il potere, proponendo la <b>fine del conflitto</b> e la <b>distribuzione delle terre ai contadini</b>.</p>
+<p>La Russia avvia le trattative di pace e il <b>3 marzo 1918</b> firma il trattato di <b>Brest-Litovsk</b>, uscendo dalla guerra e perdendo numerosi territori.</p>
+<p>Intanto, il <b>6 aprile 1917</b>, gli <b>Stati Uniti</b> entrano in guerra a fianco dell'Intesa contro la Germania, soprattutto a causa della <b>guerra sottomarina tedesca</b> e dei propri <b>interessi economici</b>. Il loro intervento porta nuove risorse economiche, industriali e militari, contribuendo alla <b>vittoria dell'Intesa</b>.</p>`,[
+[`Che cosa propongono i bolscevichi quando prendono il potere?`,[`La fine del conflitto e le terre ai contadini`,`Di continuare la guerra fino alla vittoria`,`Il ritorno dello zar`,`L'alleanza con la Germania contro l'Intesa`],`Nell'ottobre 1917.`],
+[`Perché gli Stati Uniti entrano in guerra nel 1917?`,[`Soprattutto per la guerra sottomarina tedesca e per interessi economici`,`Per l'attentato di Sarajevo`,`Per difendere la Russia di Lenin`,`Perché attaccati dal Giappone`],`Entrano il 6 aprile 1917 con l'Intesa.`],
+[`Quando la Russia firma il trattato di Brest-Litovsk?`,[`3 marzo 1918`,`6 aprile 1917`,`11 novembre 1918`,`28 giugno 1919`],`Esce dalla guerra perdendo numerosi territori.`]]],
+['gm',G5,`1917: la disfatta di Caporetto e la resistenza sul Piave`,`<p>Il <b>24 ottobre 1917</b> l'esercito italiano subisce una gravissima sconfitta a <b>Caporetto</b> a causa di un'offensiva austro-tedesca basata su rapide <b>tattiche di infiltrazione</b>. Gli italiani sono costretti a ritirarsi fino al fiume <b>Piave</b>, abbandonando territori e lasciando numerosi prigionieri.</p>
+<p>Il generale <b>Cadorna</b> viene sostituito da <b>Armando Diaz</b>, che riorganizza l'esercito e presta maggiore attenzione alle condizioni dei soldati. Il Piave diventa il <b>simbolo della resistenza italiana</b>.</p>
+<p>Nel <b>giugno 1918</b> gli austriaci lanciano una nuova offensiva, ma vengono fermati nella <b>battaglia del Solstizio</b>. Nell'<b>ottobre 1918</b> l'Italia passa alla controffensiva e vince la battaglia di <b>Vittorio Veneto</b>.</p>
+<p class="nb"><strong>Attenzione</strong>La resistenza sul Piave viene celebrata dalla <b>Canzone del Piave</b>, scritta nel <b>1918</b> da <b>E.A. Mario</b>, che diventa un importante canto patriottico, ma <b>non è l'inno nazionale italiano</b>: quest'ultimo è <b>Il Canto degli Italiani</b> (Fratelli d'Italia), scritto da <b>Goffredo Mameli</b> e musicato da <b>Michele Novaro</b>.</p>`,[
+[`Che cosa succede a Caporetto il 24 ottobre 1917?`,[`Gravissima sconfitta italiana e ritirata fino al Piave`,`Vittoria italiana decisiva`,`Firma dell'armistizio`,`Ingresso degli USA in guerra`],`Offensiva austro-tedesca con tattiche di infiltrazione.`],
+[`Chi sostituisce Cadorna dopo Caporetto?`,[`Armando Diaz`,`Pietro Badoglio`,`Luigi Sturzo`,`Bava Beccaris`],`Diaz riorganizza l'esercito e cura di più le condizioni dei soldati.`],
+[`Che cos'è la battaglia del Solstizio?`,[`L'offensiva austriaca fermata sul Piave nel giugno 1918`,`La vittoria finale di Vittorio Veneto`,`La sconfitta di Caporetto`,`Una battaglia di Verdun`],`A ottobre 1918 arriva la vittoria di Vittorio Veneto.`],
+[`La Canzone del Piave è l'inno nazionale italiano.`,false,`L'inno è Il Canto degli Italiani di Mameli e Novaro; la Canzone del Piave è di E.A. Mario (1918).`],
+[`Chi ha scritto il testo dell'inno nazionale, «Il Canto degli Italiani»?`,[`Goffredo Mameli`,`E.A. Mario`,`Giuseppe Ungaretti`,`Gabriele D'Annunzio`],`La musica è di Michele Novaro.`]]],
+['gm',G5,`La guerra vista dalla letteratura e dalla Chiesa`,`<p>La Prima guerra mondiale influenza profondamente la letteratura. Un esempio importante è <b>Giuseppe Ungaretti</b>, che combatte come soldato sul fronte italiano e racconta nelle sue poesie la paura, la sofferenza, la morte e la fragilità della vita in trincea.</p>
+<ul><li>In <b>Veglia</b> racconta una notte trascorsa accanto al corpo di un compagno ucciso,</li>
+<li>in <b>Fratelli</b> esprime il bisogno di <b>solidarietà</b> tra soldati</li>
+<li>e in <b>Soldati</b> paragona la fragilità umana alle <b>foglie sugli alberi in autunno</b>.</li></ul>
+<p>Anche la Chiesa condanna la guerra: il <b>1° agosto 1917</b> papa <b>Benedetto XV</b> definisce il conflitto una <b>«inutile strage»</b> e invita i governi a raggiungere la pace attraverso la diplomazia, ma il suo appello non viene ascoltato.</p>`,[
+[`In quale poesia Ungaretti paragona i soldati alle foglie in autunno?`,[`Soldati`,`Veglia`,`Fratelli`,`La Canzone del Piave`],`Veglia: notte accanto a un compagno ucciso; Fratelli: solidarietà.`],
+[`Che cosa racconta Ungaretti in «Veglia»?`,[`Una notte accanto al corpo di un compagno ucciso`,`La vittoria di Vittorio Veneto`,`Il bisogno di solidarietà tra soldati`,`La ritirata di Caporetto`],`La solidarietà è il tema di «Fratelli».`],
+[`Chi definisce la guerra un'«inutile strage»?`,[`Papa Benedetto XV`,`Woodrow Wilson`,`Giuseppe Ungaretti`,`Giovanni Giolitti`],`Il 1° agosto 1917; il suo appello non viene ascoltato.`]]],
+['gm',G5,`1918: la fine della guerra e i Quattordici punti di Wilson`,`<p>L'<b>8 gennaio 1918</b> il presidente americano <b>Woodrow Wilson</b> presenta i suoi <b>Quattordici punti</b>, un programma per costruire una pace duratura, basato:</p>
+<ul><li>sulla riduzione degli armamenti,</li><li>sulla libertà di navigazione,</li><li>sulla trasparenza degli accordi,</li><li>sull'<b>autodeterminazione dei popoli</b></li><li>e sulla creazione di un'<b>organizzazione internazionale</b> per mantenere la pace.</li></ul>
+<p>Gli Imperi centrali sono ormai indeboliti dalle sconfitte e dalla crisi economica.</p>
+<p>Il <b>3 novembre 1918</b> Italia e Austria-Ungheria firmano l'armistizio a <b>Villa Giusti</b>, vicino a Padova, e il <b>4 novembre</b> cessano i combattimenti sul fronte italiano.</p>
+<p>L'<b>11 novembre 1918</b> anche la Germania firma l'armistizio con gli Alleati nel bosco di <b>Compiègne</b>, in Francia: questa data segna ufficialmente la <b>fine della Prima guerra mondiale</b>.</p>
+<p class="nb"><strong>Curiosità</strong>L'armistizio viene firmato in un <b>vagone ferroviario</b> che <b>Hitler</b> farà riutilizzare nel <b>1940</b> per la resa della Francia, come vendetta simbolica per l'umiliazione tedesca del 1918.</p>`,[
+[`Chi presenta i Quattordici punti l'8 gennaio 1918?`,[`Woodrow Wilson`,`Georges Clemenceau`,`Lloyd George`,`Lenin`],`Tra i punti: autodeterminazione dei popoli e un'organizzazione per la pace.`],
+[`Dove si firma l'armistizio tra Italia e Austria-Ungheria?`,[`A Villa Giusti, vicino a Padova`,`A Compiègne`,`A Versailles`,`A Brest-Litovsk`],`Il 3 novembre 1918; i combattimenti cessano il 4.`],
+[`Quale data segna la fine ufficiale della Prima guerra mondiale?`,[`11 novembre 1918`,`4 novembre 1918`,`28 giugno 1919`,`3 marzo 1918`],`Armistizio della Germania a Compiègne.`],
+[`Che cosa fa Hitler nel 1940 con il vagone di Compiègne?`,[`Lo fa riutilizzare per la resa della Francia`,`Lo fa distruggere`,`Lo regala all'Italia`,`Lo usa per firmare il Patto d'Acciaio`],`Vendetta simbolica per l'umiliazione del 1918.`]]],
+['gm',G5,`Le conseguenze della guerra`,`<p>La Prima guerra mondiale provoca circa <b>9-10 milioni di morti</b> tra i militari, oltre a milioni di feriti e vittime civili.</p>
+<p>Determina inoltre la caduta di <b>quattro grandi imperi</b>: <b>tedesco</b>, <b>austro-ungarico</b>, <b>russo</b> e <b>ottomano</b>.</p>
+<p>La guerra mette fine all'ottimismo della Belle Époque e apre un periodo di profonde <b>crisi economiche, politiche e sociali</b>.</p>`,[
+[`Quanti morti militari provoca circa la Prima guerra mondiale?`,[`9–10 milioni`,`50 milioni`,`1 milione`,`100 milioni`],`50 milioni sono i morti della spagnola.`],
+[`Quale impero NON crolla con la Prima guerra mondiale?`,[`L'Impero britannico`,`L'Impero ottomano`,`L'Impero russo`,`L'Impero austro-ungarico`],`Crollano: tedesco, austro-ungarico, russo, ottomano.`]]],
+// ================= CAPITOLO 3: RIVOLUZIONE RUSSA =================
+['rr',R1,`La Russia prima della rivoluzione`,`<p>La Rivoluzione russa del 1917 porta alla <b>fine dello zarismo</b> e alla nascita del <b>primo Stato socialista</b>.</p>
+<p>La Russia è un Paese <b>arretrato</b>, prevalentemente <b>agricolo</b>, caratterizzato da forti <b>disuguaglianze sociali</b> e governato in maniera <b>assolutistica</b> dallo zar <b>Nicola II</b>.</p>
+<p>La Prima guerra mondiale aggrava la situazione, provocando <b>fame, disoccupazione, sconfitte militari e malcontento popolare</b>.</p>`,[
+[`La Rivoluzione russa porta alla nascita del primo Stato socialista.`,true,`E alla fine dello zarismo.`],
+[`Come la Prima guerra mondiale peggiora la situazione in Russia?`,[`Provoca fame, disoccupazione, sconfitte e malcontento`,`Porta ricchezza grazie alle vittorie`,`Fa nascere subito una democrazia`,`Non ha nessun effetto`],`La Russia era già arretrata e diseguale.`]]],
+['rr',R1,`Le due rivoluzioni del 1917`,`<p>Nel <b>1917</b> si verificano due rivoluzioni:</p>
+<div class="duo"><div><h4>Rivoluzione di febbraio</h4><p>Con la Rivoluzione di febbraio lo zar <b>abdica</b> e nasce un <b>governo provvisorio</b>, che però decide di continuare la guerra;</p></div><div><h4>Rivoluzione d'ottobre</h4><p>con la Rivoluzione d'ottobre, invece, i <b>bolscevichi</b> guidati da <b>Lenin</b> rovesciano il governo e conquistano il potere.</p></div></div>
+<p>Lenin vuole costruire una società socialista, affidando il potere ai <b>soviet</b>, cioè consigli di <b>operai e soldati</b>.</p>`,[
+[`Che cosa succede con la Rivoluzione di febbraio 1917?`,[`Lo zar abdica e nasce un governo provvisorio`,`Lenin prende il potere`,`La Russia esce dalla guerra`,`Nasce l'URSS`],`Il governo provvisorio decide di continuare la guerra.`],
+[`Chi prende il potere con la Rivoluzione d'ottobre?`,[`I bolscevichi guidati da Lenin`,`I menscevichi`,`I monarchici`,`Lo zar Nicola II`],`Rovesciano il governo provvisorio.`],
+[`Che cosa sono i soviet?`,[`Consigli di operai e soldati`,`Assemblee di nobili`,`Reparti dell'Armata Bianca`,`Ministeri dello zar`],`Lenin vuole affidare a loro il potere.`]]],
+['rr',R1,`Brest-Litovsk e la guerra civile`,`<p>Nel <b>marzo 1918</b> Lenin firma il trattato di <b>Brest-Litovsk</b>, con cui la Russia esce dalla Prima guerra mondiale.</p>
+<p>Successivamente, tra il <b>1918</b> e il <b>1922</b>, scoppia una <b>guerra civile</b> tra l'<b>Armata Rossa</b>, sostenitrice dei bolscevichi, e l'<b>Armata Bianca</b>, composta da monarchici, conservatori e oppositori della rivoluzione.</p>
+<p>I <b>bolscevichi vincono</b> e consolidano il proprio potere.</p>`,[
+[`Con quale trattato la Russia esce dalla guerra?`,[`Brest-Litovsk, marzo 1918`,`Versailles, giugno 1919`,`Rapallo, 1920`,`Compiègne, novembre 1918`],`Perde numerosi territori.`],
+[`Chi forma l'Armata Bianca?`,[`Monarchici, conservatori e oppositori della rivoluzione`,`I bolscevichi`,`Gli operai dei soviet`,`I soldati americani`],`L'Armata Rossa sostiene invece i bolscevichi.`],
+[`Chi vince la guerra civile russa?`,[`I bolscevichi`,`I monarchici`,`I menscevichi`,`Lo zar`],`Si combatte dal 1918 al 1922.`]]],
+['rr',R1,`La nascita dell'URSS`,`<p>Nel <b>1922</b> nasce l'<b>URSS</b> (<b>Unione delle Repubbliche Socialiste Sovietiche</b>), uno Stato fondato sull'ideologia <b>comunista</b> e guidato dal <b>Partito comunista</b>.</p>
+<p>La rivoluzione influenza profondamente l'Europa, diffondendo tra operai e contadini la <b>speranza</b> di una rivoluzione socialista e, contemporaneamente, tra borghesia e proprietari terrieri, la <b>paura del comunismo</b>.</p>`,[
+[`In che anno nasce l'URSS?`,[`1922`,`1917`,`1918`,`1929`],`Unione delle Repubbliche Socialiste Sovietiche.`],
+[`Che effetto ha la rivoluzione russa su borghesia e proprietari terrieri?`,[`Paura del comunismo`,`Speranza di una rivoluzione`,`Nessun effetto`,`Desiderio di allearsi con Lenin`],`Tra operai e contadini diffonde invece speranza.`]]],
+// ================= CAPITOLO 4: DOPOGUERRA =================
+['dg',D1,`Il dopoguerra e la spagnola`,`<p>La Prima guerra mondiale provoca circa <b>9-10 milioni di morti</b> militari, milioni di feriti e invalidi permanenti e numerose vittime civili.</p>
+<p>Tra il <b>1918</b> e il <b>1919</b> si diffonde inoltre la terribile epidemia della <b>spagnola</b>, che causa circa <b>50 milioni di morti</b> in tutto il mondo.</p>
+<p>L'Europa è ormai stremata, economicamente sempre più <b>dipendente dagli Stati Uniti</b> e socialmente distrutta dai massacri e dal ritorno di migliaia di <b>reduci</b> traumatizzati.</p>`,[
+[`Quanti morti causa circa la spagnola nel mondo?`,[`Circa 50 milioni`,`Circa 9–10 milioni`,`Circa 1 milione`,`Circa 200 milioni`],`Si diffonde tra il 1918 e il 1919.`],
+[`Dopo la guerra l'Europa diventa economicamente sempre più dipendente da…`,[`Stati Uniti`,`Russia`,`Giappone`,`Germania`],`L'Europa è stremata e distrutta dai massacri.`]]],
+['dg',D1,`La Conferenza di pace di Parigi`,`<p>Nel <b>gennaio 1919</b> si apre la <b>Conferenza di pace di Parigi</b>, alla quale partecipano i principali Paesi vincitori:</p>
+<ul><li><b>Wilson</b> per gli Stati Uniti,</li><li><b>Clemenceau</b> per la Francia,</li><li><b>Lloyd George</b> per la Gran Bretagna</li><li>e <b>Orlando</b> per l'Italia.</li></ul>
+<p>Wilson propone il principio di <b>autodeterminazione dei popoli</b>, secondo cui ogni popolo dovrebbe poter scegliere liberamente la propria forma di governo senza essere sottoposto a domini stranieri.</p>
+<p>Tuttavia, gli <b>interessi delle grandi potenze</b> impediscono di applicare pienamente questo principio.</p>`,[
+[`Chi rappresenta l'Italia alla Conferenza di pace di Parigi?`,[`Orlando`,`Clemenceau`,`Lloyd George`,`Giolitti`],`Clemenceau è la Francia, Lloyd George la Gran Bretagna, Wilson gli USA.`],
+[`Chi rappresenta la Francia alla Conferenza di Parigi?`,[`Clemenceau`,`Orlando`,`Lloyd George`,`Wilson`],`La Conferenza si apre nel gennaio 1919.`],
+[`Che cosa dice il principio di autodeterminazione dei popoli?`,[`Ogni popolo sceglie liberamente il proprio governo`,`I vincitori decidono i confini dei vinti`,`Ogni Stato deve avere colonie`,`I popoli devono unirsi in imperi`],`Proposto da Wilson, ma non applicato davvero.`]]],
+['dg',D1,`Il trattato di Versailles`,`<p>Il trattato più importante è quello di <b>Versailles</b> (<b>28 giugno 1919</b>), che impone alla <b>Germania</b> condizioni durissime e umilianti:</p>
+<ul><li>perdita di territori e colonie,</li><li>riduzione dell'esercito,</li><li>limitazione degli armamenti</li><li>e pagamento di pesanti <b>riparazioni</b> economiche.</li></ul>
+<p>La Germania viene considerata <b>responsabile della guerra</b> e queste condizioni alimentano un forte sentimento di <b>umiliazione e risentimento</b>, che sarà successivamente sfruttato da <b>Hitler</b>.</p>`,[
+[`Quando viene firmato il trattato di Versailles?`,[`28 giugno 1919`,`11 novembre 1918`,`gennaio 1919`,`3 marzo 1918`],`Impone condizioni durissime alla Germania.`],
+[`Che cosa impone il trattato di Versailles alla Germania?`,[`Perdita di territori e colonie, esercito ridotto, riparazioni`,`Solo la cessione dell'Alsazia`,`L'unione con l'Austria`,`Nessuna sanzione economica`],`L'umiliazione sarà sfruttata da Hitler.`],
+[`Con Versailles la Germania viene considerata responsabile della guerra.`,true,`Questo alimenta umiliazione e risentimento.`]]],
+['dg',D1,`La Società delle Nazioni`,`<p>Nel <b>1919</b> nasce inoltre la <b>Società delle Nazioni (SDN)</b>, meno «potente» dell'ONU, operativa dal <b>1920</b>, con l'obiettivo di <b>mantenere la pace</b> e risolvere diplomaticamente i conflitti.</p>
+<p>Tuttavia, è un'organizzazione <b>debole</b> perché <b>non possiede un esercito</b> e gli <b>Stati Uniti</b>, nonostante la proposta di Wilson, <b>non vi aderiscono</b> per la mancata ratifica del trattato da parte del <b>Senato americano</b>.</p>`,[
+[`Perché la Società delle Nazioni è debole?`,[`Non ha un esercito e gli USA non aderiscono`,`Ne fanno parte solo gli Stati sconfitti`,`Ha sede in America`,`È guidata dalla Germania`],`Il Senato americano non ratifica il trattato.`],
+[`Da quale anno è operativa la Società delle Nazioni?`,[`1920`,`1919`,`1918`,`1922`],`Nasce nel 1919, è operativa dal 1920.`]]],
+['dg',D1,`L'Italia e la vittoria mutilata`,`<p>L'Italia, pur essendo tra i vincitori, vive la vittoria come una sconfitta, dando origine al sentimento della <b>vittoria mutilata</b>:</p>
+<ul><li><b>ottiene</b> Trento, Trieste, l'Alto Adige e parte dell'Istria,</li>
+<li>ma <b>non riceve</b> la Dalmazia, la città di Fiume e le colonie tedesche in Africa, nonostante le aspettative legate al <b>Patto di Londra</b>.</li></ul>
+<p>Inoltre, attraversa una grave <b>crisi economica</b>, caratterizzata da debiti, inflazione, disoccupazione e difficoltà nel reinserimento dei soldati.</p>`,[
+[`Che cosa NON ottiene l'Italia dopo la guerra, causando la «vittoria mutilata»?`,[`Dalmazia e Fiume`,`Trento e Trieste`,`L'Alto Adige`,`Parte dell'Istria`],`Non arrivano nemmeno le colonie tedesche in Africa.`],
+[`Dopo la guerra l'Italia ottiene Trento, Trieste, l'Alto Adige e parte dell'Istria.`,true,`Ma non Dalmazia, Fiume e colonie.`]]],
+['dg',D1,`La nuova geografia politica`,`<p>La guerra trasforma profondamente la geografia politica dell'Europa e del Medio Oriente: scompaiono <b>quattro grandi imperi</b>, quello tedesco, austro-ungarico, russo e ottomano, e nascono <b>nuovi Stati</b>, non senza nuovi problemi. Il principio di <b>autodeterminazione non viene rispettato</b>:</p>
+<ul><li>l'Inghilterra concede l'indipendenza all'<b>Irlanda</b>, ma non alla ricca regione dell'<b>Ulster</b>;</li>
+<li>durante la guerra, in <b>Turchia</b>, viene sterminata la minoranza <b>armena</b> (si dice sia stato il <b>primo genocidio</b>);</li>
+<li>dall'unione dei territori slavi nasce la <b>Iugoslavia</b>, nella quale la <b>Serbia</b> domina sulle altre regioni.</li>
+<li>Anche il popolo <b>arabo</b> non riesce a formare una nazione unita, ma viene diviso in diversi Stati sottoposti ai <b>mandati inglesi e francesi</b>.</li></ul>
+<p>Le potenze occidentali determinano quindi il futuro del <b>Medio Oriente</b> secondo i propri interessi, creando nuove tensioni e conflitti interni. Anche i <b>Paesi colonizzati</b> rimangono sotto il dominio europeo e non ottengono l'indipendenza.</p>`,[
+[`Quale regione irlandese non ottiene l'indipendenza?`,[`L'Ulster`,`Dublino`,`Il Galles`,`La Scozia`],`Esempio di autodeterminazione non rispettata.`],
+[`Quale minoranza viene sterminata in Turchia durante la guerra?`,[`Gli armeni`,`I curdi`,`I greci`,`Gli arabi`],`Si dice sia stato il primo genocidio.`],
+[`Nella nuova Iugoslavia quale regione domina sulle altre?`,[`La Serbia`,`La Croazia`,`La Slovenia`,`La Bosnia`],`La Iugoslavia nasce dall'unione dei territori slavi.`],
+[`Che cosa succede al popolo arabo dopo la guerra?`,[`È diviso in Stati sotto mandati inglesi e francesi`,`Forma una nazione unita`,`Entra nell'URSS`,`Diventa colonia italiana`],`Le potenze occidentali decidono il futuro del Medio Oriente.`]]],
+['dg',D1,`Il declino dell'Europa e l'ascesa degli Stati Uniti`,`<p>La Prima guerra mondiale segna inoltre il <b>declino dell'Europa</b> e l'<b>ascesa degli Stati Uniti</b>, interrompendo il lungo periodo in cui l'Europa dominava il mondo grazie alle proprie colonie, ai commerci internazionali e alla forza dei suoi eserciti.</p>
+<p>Gli Stati Uniti diventano la <b>principale potenza economica</b> mondiale, anche perché durante la guerra hanno rifornito l'Europa di armi e viveri, diventando suoi <b>creditori</b>.</p>
+<p>Mentre il continente europeo affronta difficoltà nella riconversione dell'economia di guerra, forte inflazione e disoccupazione, gli Stati Uniti vivono tra il <b>1919</b> e il <b>1929</b> un periodo di grande prosperità economica, conosciuto come i <b>«ruggenti anni Venti»</b> (Roaring Twenties), interrotti di colpo con il <b>crollo di Wall Street</b> (le banche sovrastimavano le proprie capacità economiche).</p>
+<p>La pace raggiunta dopo la guerra si rivela quindi <b>instabile</b>, caratterizzata da crisi economiche, tensioni politiche e nuovi conflitti.</p>`,[
+[`Perché gli Stati Uniti diventano creditori dell'Europa?`,[`Durante la guerra le hanno fornito armi e viveri`,`Hanno vinto la guerra da soli`,`Hanno comprato le colonie europee`,`Hanno sconfitto la spagnola`],`Diventano la principale potenza economica.`],
+[`Che cosa sono i «ruggenti anni Venti»?`,[`Il periodo di prosperità negli USA dal 1919 al 1929`,`La crisi economica europea dopo la guerra`,`Gli anni del Biennio rosso`,`La guerra civile russa`],`Finiscono di colpo con il crollo di Wall Street.`],
+[`Perché crolla Wall Street, secondo gli appunti?`,[`Le banche sovrastimavano le proprie capacità economiche`,`Scoppia una nuova guerra`,`Arriva la spagnola`,`L'Europa smette di pagare i debiti`],`Il crollo interrompe di colpo i ruggenti anni Venti.`]]],
+['dg',D2,`Il Biennio Rosso`,`<p>Tra il <b>1919</b> e il <b>1920</b> si sviluppa in Italia il <b>Biennio Rosso</b>, caratterizzato da scioperi, manifestazioni e <b>occupazioni delle fabbriche e delle terre</b> da parte di operai e contadini, che chiedono:</p>
+<ul><li>aumenti salariali,</li><li>migliori condizioni lavorative</li><li>e una maggiore distribuzione delle terre.</li></ul>
+<p>Molti lavoratori sono <b>ispirati dalla Rivoluzione russa</b> e sperano di realizzare anche in Italia una rivoluzione socialista. La borghesia, gli industriali e i proprietari terrieri iniziano quindi a temere una <b>rivoluzione comunista</b>.</p>`,[
+[`Che cosa chiedono operai e contadini nel Biennio Rosso?`,[`Aumenti salariali, migliori condizioni e più terre`,`L'entrata in guerra`,`Il ritorno del re`,`Le leggi razziali`],`Molti sono ispirati dalla Rivoluzione russa.`],
+[`Chi inizia a temere una rivoluzione comunista?`,[`Borghesia, industriali e proprietari terrieri`,`Operai e contadini`,`I socialisti`,`I soviet`],`Questa paura favorirà il fascismo.`]]],
+['dg',D2,`Mussolini e il Biennio Nero`,`<p>In questo clima cresce il <b>fascismo</b>, guidato da <b>Benito Mussolini</b>, che prima della guerra era stato un socialista rivoluzionario e direttore dell'<b>Avanti!</b>, ma era stato espulso dal partito dopo essere diventato interventista.</p>
+<p>Nel <b>1919</b> fonda i <b>Fasci italiani di combattimento</b> e nel <b>1921</b> nasce il <b>Partito Nazionale Fascista</b>.</p>
+<p>Tra il <b>1921</b> e il <b>1922</b> si sviluppa il cosiddetto <b>Biennio Nero</b>, caratterizzato dalla violenza delle squadre fasciste, chiamate <b>squadracce</b>, che aggrediscono socialisti, comunisti, sindacalisti e organizzazioni operaie e contadine.</p>
+<p>Il fascismo sfrutta la <b>paura del comunismo</b> e si presenta come una forza capace di <b>riportare l'ordine</b> nel Paese.</p>`,[
+[`Come si chiamano le squadre fasciste del Biennio Nero?`,[`Squadracce`,`Soviet`,`Balilla`,`Armata Bianca`],`Aggrediscono socialisti, comunisti, sindacalisti.`],
+[`Quando nasce il Partito Nazionale Fascista?`,[`1921`,`1919`,`1922`,`1925`],`Nel 1919 Mussolini aveva fondato i Fasci italiani di combattimento.`],
+[`Come si presenta il fascismo?`,[`Come una forza capace di riportare l'ordine`,`Come un partito pacifista`,`Come alleato dei comunisti`,`Come un movimento operaio`],`Sfrutta la paura del comunismo.`]]],
+['dg',D2,`La Marcia su Roma e le ambizioni coloniali`,`<p>Il <b>28 ottobre 1922</b> si verifica la <b>Marcia su Roma</b>: i fascisti organizzano una mobilitazione armata per ottenere il potere, mentre il re <b>Vittorio Emanuele III</b> <b>rifiuta di firmare lo stato d'assedio</b> e affida a Mussolini l'incarico di formare il governo.</p>
+<p>Il <b>30 ottobre</b> Mussolini diventa <b>presidente del Consiglio</b>, dando inizio all'ascesa del fascismo.</p>
+<p>Anche sul piano coloniale l'Italia mantiene le proprie ambizioni: dopo la sconfitta di <b>Adua</b> del <b>1896</b> contro l'Etiopia dell'imperatore <b>Menelik II</b>, sarà Mussolini a riprendere il progetto di conquista. Nel <b>1935</b> invade l'Etiopia e nel <b>1936</b> proclama la nascita dell'<b>Impero italiano</b>, presentandolo come un ritorno alla grandezza dell'antica Roma.</p>`,[
+[`Quando avviene la Marcia su Roma?`,[`28 ottobre 1922`,`30 ottobre 1922`,`3 gennaio 1925`,`24 maggio 1915`],`Il 30 ottobre Mussolini diventa presidente del Consiglio.`],
+[`Che cosa fa il re durante la Marcia su Roma?`,[`Rifiuta lo stato d'assedio e dà il governo a Mussolini`,`Fa arrestare Mussolini`,`Proclama lo stato d'assedio`,`Fugge a Brindisi`],`Inizia l'ascesa del fascismo.`],
+[`Quando Mussolini proclama l'Impero italiano?`,[`1936`,`1922`,`1896`,`1940`],`Dopo l'invasione dell'Etiopia del 1935.`]]],
+// ================= CAPITOLO 5: FASCISMO =================
+['fa',F1,`La crisi del dopoguerra e l'impresa di Fiume`,`<p>Dopo la Prima guerra mondiale, l'Italia, pur essendo tra i Paesi vincitori, attraversa una grave <b>crisi economica e sociale</b>, caratterizzata da debiti, inflazione, disoccupazione e malcontento per la cosiddetta <b>«vittoria mutilata»</b>, cioè la mancata conquista di tutti i territori promessi all'Italia.</p>
+<p>In questo clima si colloca anche l'<b>impresa di Fiume</b> di <b>Gabriele D'Annunzio</b>, conclusasi nel <b>1920</b> con il <b>Trattato di Rapallo</b>.</p>`,[
+[`Come si conclude l'impresa di Fiume di D'Annunzio?`,[`Con il Trattato di Rapallo del 1920`,`Con il Patto di Londra`,`Con la Marcia su Roma`,`Con i Patti Lateranensi`],`Rapallo, 1920.`],
+[`Che cos'è la «vittoria mutilata»?`,[`La mancata conquista di tutti i territori promessi all'Italia`,`La sconfitta di Caporetto`,`La perdita delle colonie africane`,`L'armistizio dell'8 settembre`],`Alimenta il malcontento del dopoguerra.`]]],
+['fa',F1,`Il Biennio rosso e i nuovi partiti`,`<p>Tra il <b>1919</b> e il <b>1920</b> si sviluppa il <b>Biennio rosso</b>, durante il quale operai e contadini organizzano scioperi, proteste e occupazioni delle fabbriche e delle terre, alimentando la paura di una rivoluzione comunista. Tuttavia, il movimento operaio è <b>diviso</b> e la rivoluzione <b>non avviene</b>.</p>
+<p>In questi anni nascono nuovi partiti:</p>
+<ul><li>nel <b>1919</b> il <b>Partito popolare italiano</b>, fondato da don <b>Luigi Sturzo</b>;</li>
+<li>nel <b>1921</b> il <b>Partito comunista italiano</b>, con figure come <b>Antonio Gramsci</b>, <b>Amadeo Bordiga</b> e <b>Palmiro Togliatti</b>.</li></ul>
+<p>I <b>governi liberali</b> rimangono deboli e incapaci di risolvere la crisi.</p>`,[
+[`Perché nel Biennio rosso la rivoluzione non avviene?`,[`Il movimento operaio è diviso`,`L'esercito vince subito`,`Il re concede le terre`,`Arrivano gli Stati Uniti`],`Però cresce la paura del comunismo.`],
+[`Chi fonda il Partito popolare italiano nel 1919?`,[`Don Luigi Sturzo`,`Antonio Gramsci`,`Giacomo Matteotti`,`Benito Mussolini`],`Partito di ispirazione cattolica.`],
+[`Chi sono tra le figure del Partito comunista italiano nel 1921?`,[`Gramsci, Bordiga e Togliatti`,`Sturzo e Giolitti`,`Matteotti e Badoglio`,`D'Annunzio e Orlando`],`Il PCI nasce nel 1921.`]]],
+['fa',F1,`Mussolini e i Fasci di combattimento`,`<p>È proprio in questo contesto che emerge <b>Benito Mussolini</b>, ex socialista che nel <b>1919</b> fonda i <b>Fasci italiani di combattimento</b>, un movimento <b>nazionalista, autoritario e violento</b>, che utilizza le <b>squadre d'azione</b> delle <b>camicie nere</b> per aggredire socialisti, sindacalisti e oppositori politici.</p>
+<p>Il movimento ottiene il sostegno di <b>proprietari terrieri, industriali, imprenditori, conservatori e borghesia</b>, preoccupati dall'avanzata del socialismo.</p>
+<p>Nel <b>1921</b> i Fasci si trasformano nel <b>Partito nazionale fascista (PNF)</b>.</p>`,[
+[`Che cosa fonda Mussolini nel 1919?`,[`I Fasci italiani di combattimento`,`Il Partito nazionale fascista`,`L'OVRA`,`Il Popolo d'Italia`],`Il PNF nasce nel 1921; Il Popolo d'Italia nel 1914.`],
+[`Chi sostiene il movimento fascista?`,[`Proprietari terrieri, industriali, conservatori e borghesia`,`Socialisti e sindacalisti`,`Solo gli operai`,`I comunisti`],`Sono preoccupati dall'avanzata del socialismo.`],
+[`Come si chiamano le squadre d'azione fasciste?`,[`Camicie nere`,`Camicie rosse`,`Armata Rossa`,`Partigiani`],`Aggrediscono socialisti, sindacalisti e oppositori.`]]],
+['fa',F1,`La Marcia su Roma`,`<p>Nell'<b>ottobre del 1922</b> Mussolini organizza la <b>Marcia su Roma</b>, una manifestazione armata che mette sotto pressione le istituzioni.</p>
+<p>Il re <b>Vittorio Emanuele III</b>, invece di proclamare lo <b>stato d'assedio</b>, decide di affidare a Mussolini l'incarico di <b>capo del governo</b>. Inizia così la progressiva conquista del potere da parte del fascismo.</p>`,[
+[`Durante la Marcia su Roma il re proclama lo stato d'assedio.`,false,`Il re non proclama lo stato d'assedio e affida il governo a Mussolini.`],
+[`Che cos'è la Marcia su Roma?`,[`Una manifestazione armata fascista dell'ottobre 1922`,`Una battaglia della Prima guerra mondiale`,`Uno sciopero del Biennio rosso`,`La liberazione di Roma nel 1945`],`Mette sotto pressione le istituzioni.`]]],
+['fa',F2,`La legge Acerbo, Matteotti e l'Aventino`,`<p>Nel <b>1923</b> viene approvata la <b>legge Acerbo</b>, che assegna un forte <b>premio di maggioranza</b> alla lista che ottiene più voti.</p>
+<p>Alle elezioni del <b>1924</b> il fascismo vince grazie anche a <b>intimidazioni, violenze e brogli</b>.</p>
+<p>Il deputato socialista <b>Giacomo Matteotti</b> denuncia pubblicamente le irregolarità elettorali, ma viene <b>assassinato</b> da uomini legati al fascismo.</p>
+<p>In segno di protesta, i deputati dell'opposizione abbandonano il Parlamento dando vita alla <b>secessione dell'Aventino</b>, ma non riescono a fermare Mussolini.</p>`,[
+[`Che cosa prevede la legge Acerbo del 1923?`,[`Un forte premio di maggioranza alla lista più votata`,`L'abolizione dello sciopero`,`Le leggi razziali`,`La nascita dell'OVRA`],`Alle elezioni del 1924 il fascismo vince anche con violenze e brogli.`],
+[`Perché Giacomo Matteotti viene ucciso?`,[`Aveva denunciato le irregolarità delle elezioni del 1924`,`Aveva organizzato la Marcia su Roma`,`Era il capo dell'OVRA`,`Aveva firmato i Patti Lateranensi`],`Era un deputato socialista.`],
+[`Che cos'è la secessione dell'Aventino?`,[`I deputati di opposizione abbandonano il Parlamento per protesta`,`La fuga del re a Brindisi`,`La nascita della Repubblica di Salò`,`Una battaglia della Prima guerra mondiale`],`Non riesce a fermare Mussolini.`]]],
+['fa',F2,`La dittatura e le leggi fascistissime`,`<p>Il <b>3 gennaio 1925</b> Mussolini si assume la <b>responsabilità politica</b> di quanto accaduto e avvia apertamente la costruzione della <b>dittatura</b>.</p>
+<p>Tra il <b>1925</b> e il <b>1926</b> vengono approvate le cosiddette <b>leggi fascistissime</b>, che:</p>
+<ul><li>concentrano tutti i poteri nelle mani del <b>capo del governo</b>,</li>
+<li>sciolgono i <b>partiti di opposizione</b>,</li>
+<li>eliminano la <b>libertà di stampa e di associazione</b></li>
+<li>e aboliscono il <b>diritto di sciopero</b>.</li></ul>
+<p>I sindacati indipendenti vengono sostituiti dalle <b>corporazioni</b>, mentre i dipendenti pubblici sono obbligati a iscriversi al Partito fascista.</p>`,[
+[`Che cosa accade il 3 gennaio 1925?`,[`Mussolini si assume la responsabilità e avvia la dittatura`,`Firma dei Patti Lateranensi`,`Marcia su Roma`,`Nascita del PNF`],`Seguono le leggi fascistissime del 1925–1926.`],
+[`Che cosa fanno le leggi fascistissime?`,[`Sciolgono i partiti di opposizione e aboliscono sciopero e libertà di stampa`,`Danno il voto alle donne`,`Creano la Società delle Nazioni`,`Riconoscono la Città del Vaticano`],`Tutti i poteri al capo del governo.`],
+[`Da che cosa vengono sostituiti i sindacati indipendenti?`,[`Dalle corporazioni`,`Dai soviet`,`Dai partiti`,`Dal Dopolavoro`],`I dipendenti pubblici devono iscriversi al partito.`]]],
+['fa',F2,`Repressione e controllo`,`<p>Il regime si rafforza attraverso diversi strumenti di repressione e controllo:</p>
+<ul><li>nasce l'<b>OVRA</b>, la <b>polizia segreta</b> fascista,</li>
+<li>viene istituito il <b>Tribunale speciale per la difesa dello Stato</b></li>
+<li>e viene creato il <b>Ministero della Cultura Popolare (Minculpop)</b>, che controlla la <b>propaganda</b>.</li></ul>
+<p>Gli oppositori vengono arrestati, torturati, mandati al <b>confino</b> o costretti all'<b>esilio</b>.</p>
+<p>Tra gli <b>antifascisti</b> ricordiamo <b>Antonio Gramsci</b>, <b>Palmiro Togliatti</b>, <b>Piero Gobetti</b> e <b>Sandro Pertini</b>, mentre all'estero opera anche il movimento <b>Giustizia e Libertà</b>.</p>`,[
+[`Che cos'è l'OVRA?`,[`La polizia segreta fascista`,`Il ministero della propaganda`,`L'organizzazione dei giovani`,`Il tribunale per gli oppositori`],`La propaganda è del Minculpop; i giovani nei Balilla.`],
+[`Che cosa controlla il Minculpop?`,[`La propaganda`,`L'esercito`,`Le banche`,`Le colonie`],`Ministero della Cultura Popolare.`],
+[`Quale movimento antifascista opera all'estero?`,[`Giustizia e Libertà`,`Partito popolare`,`Fasci di combattimento`,`Armata Bianca`],`Antifascisti: Gramsci, Togliatti, Gobetti, Pertini.`]]],
+['fa',F3,`La ricerca del consenso`,`<p>Per ottenere il consenso della popolazione, Mussolini non utilizza soltanto la violenza, ma anche la <b>propaganda</b> e il <b>controllo della società</b>.</p>
+<p>Nel <b>1929</b> firma i <b>Patti Lateranensi</b> con la Chiesa cattolica: con essi viene riconosciuta la sovranità della <b>Città del Vaticano</b>, mentre la Chiesa riconosce <b>Roma come capitale d'Italia</b>.</p>
+<p>Il regime promuove inoltre:</p>
+<ul><li>il <b>culto della personalità</b> del Duce,</li>
+<li>il <b>mito dell'antica Roma</b>,</li>
+<li>l'educazione fascista dei giovani attraverso organizzazioni come i <b>Balilla</b>,</li>
+<li>il <b>Dopolavoro</b> per il tempo libero</li>
+<li>e la propaganda attraverso <b>radio</b>, <b>cinema</b> e <b>Istituto LUCE</b>.</li></ul>`,[
+[`Che cosa stabiliscono i Patti Lateranensi del 1929?`,[`Sovranità della Città del Vaticano; la Chiesa riconosce Roma capitale`,`L'alleanza con la Germania`,`La conquista dell'Etiopia`,`L'abolizione dei sindacati`],`Firmati con la Chiesa cattolica.`],
+[`Che cosa sono i Balilla?`,[`L'organizzazione fascista dei giovani`,`La polizia segreta`,`Un ministero`,`Un gruppo di partigiani`],`Il Dopolavoro organizza invece il tempo libero.`],
+[`Attraverso quali mezzi il regime fa propaganda?`,[`Radio, cinema e Istituto LUCE`,`Internet e televisione`,`Solo i giornali stranieri`,`Le lettere dei soldati`],`Promuove anche il culto del Duce e il mito di Roma.`]]],
+['fa',F3,`L'economia fascista`,`<p>In campo economico, il fascismo adotta una politica caratterizzata dall'<b>intervento dello Stato</b> nell'economia e da un <b>sistema corporativo</b>.</p>
+<p>Tra le principali iniziative ricordiamo la <b>Battaglia del grano</b> del <b>1925</b>, volta ad aumentare la produzione nazionale di cereali, e le <b>bonifiche</b> delle zone paludose.</p>
+<p>Tuttavia, queste politiche non risolvono i problemi strutturali dell'agricoltura italiana e favoriscono soprattutto le <b>grandi imprese</b> rispetto alle piccole e medie attività.</p>
+<p>Dopo le <b>sanzioni economiche</b> imposte dalla Società delle Nazioni, il regime promuove anche l'<b>autarchia</b>, cioè il tentativo di rendere l'Italia economicamente <b>autosufficiente</b>.</p>`,[
+[`A che cosa serve la Battaglia del grano del 1925?`,[`Ad aumentare la produzione di cereali`,`A conquistare l'Etiopia`,`A bonificare le paludi`,`A diminuire le tasse`],`Insieme alle bonifiche, non risolve i problemi dell'agricoltura.`],
+[`Che cos'è l'autarchia?`,[`Il tentativo di rendere l'Italia economicamente autosufficiente`,`Il governo di un solo partito`,`La conquista di colonie`,`La bonifica delle paludi`],`Promossa dopo le sanzioni della Società delle Nazioni.`],
+[`Le politiche economiche fasciste favoriscono soprattutto le piccole imprese.`,false,`Favoriscono soprattutto le grandi imprese.`]]],
+['fa',F4,`La politica estera`,`<p>In politica estera Mussolini cerca di trasformare l'Italia in una <b>grande potenza</b>.</p>
+<p>Tra il <b>1935</b> e il <b>1936</b> invade e conquista l'<b>Etiopia</b>, proclamando la nascita dell'<b>Impero italiano</b>, che comprende anche i possedimenti coloniali di <b>Libia</b>, <b>Eritrea</b> e <b>Somalia</b>.</p>
+<p>Nel <b>1939</b> invade l'<b>Albania</b> e rafforza progressivamente i rapporti con la Germania nazista di <b>Adolf Hitler</b>.</p>
+<p>Nel <b>1938</b> vengono introdotte le <b>leggi razziali</b>, che discriminano ed escludono gli <b>ebrei</b> dalla scuola, dal lavoro e dalla vita pubblica italiana.</p>
+<p>Nel <b>1939</b> l'Italia firma con la Germania il <b>Patto d'Acciaio</b>, un'alleanza militare e politica.</p>`,[
+[`Quali colonie fanno parte dell'Impero italiano proclamato nel 1936?`,[`Etiopia, Libia, Eritrea e Somalia`,`Etiopia, Albania e Grecia`,`Libia, Egitto e Tunisia`,`Dalmazia, Istria e Fiume`],`L'Etiopia è conquistata tra il 1935 e il 1936.`],
+[`Quando vengono introdotte le leggi razziali in Italia?`,[`1938`,`1925`,`1943`,`1935`],`Escludono gli ebrei da scuola, lavoro e vita pubblica.`],
+[`Che cos'è il Patto d'Acciaio del 1939?`,[`L'alleanza militare e politica con la Germania`,`Un accordo con la Chiesa`,`La pace con l'Etiopia`,`L'armistizio con gli Alleati`],`Nello stesso anno l'Italia invade l'Albania.`]]],
+['fa',F4,`L'Italia nella Seconda guerra mondiale`,`<p>Nonostante l'alleanza con Hitler, l'Italia entra nella Seconda guerra mondiale soltanto il <b>10 giugno 1940</b>, quando Mussolini dichiara guerra a <b>Francia e Gran Bretagna</b>.</p>
+<p>Il Duce vuole partecipare al conflitto per ottenere <b>territori e prestigio</b> e per <b>sedersi al tavolo delle trattative</b> come potenza vincitrice.</p>
+<p>Tuttavia, l'esercito italiano è <b>impreparato</b> e le campagne militari parallele a quelle tedesche, in <b>Grecia</b> e in <b>Africa</b>, si rivelano disastrose. Le sconfitte provocano un crescente <b>malcontento</b> nella popolazione, già provata dalla guerra e dalla crisi economica.</p>`,[
+[`Quando l'Italia entra nella Seconda guerra mondiale?`,[`10 giugno 1940`,`1 settembre 1939`,`25 luglio 1943`,`8 settembre 1943`],`Mussolini dichiara guerra a Francia e Gran Bretagna.`],
+[`Dove si rivelano disastrose le campagne militari italiane?`,[`In Grecia e in Africa`,`In Francia e in Spagna`,`In Russia e in Giappone`,`In Albania e in Austria`],`L'esercito italiano è impreparato.`],
+[`Perché Mussolini vuole entrare in guerra?`,[`Per ottenere territori e prestigio e sedersi al tavolo dei vincitori`,`Per difendere la Francia`,`Per aiutare l'URSS`,`Perché l'Italia è stata invasa`],`Ma l'esercito è impreparato.`]]],
+['fa',F5,`1943: la caduta di Mussolini e l'armistizio`,`<p>Il <b>25 luglio 1943</b>, durante una riunione del <b>Gran Consiglio del fascismo</b>, Mussolini perde il sostegno dei suoi stessi collaboratori. Il re <b>Vittorio Emanuele III</b> lo fa <b>arrestare</b> e affida il governo al maresciallo <b>Pietro Badoglio</b>.</p>
+<p>Il nuovo governo firma segretamente l'<b>armistizio</b> con gli Alleati il <b>3 settembre 1943</b>, annunciandolo ufficialmente l'<b>8 settembre</b>.</p>
+<p>Nel frattempo, il re e Badoglio si rifugiano a <b>Brindisi</b>, mentre le truppe <b>tedesche occupano</b> gran parte dell'Italia.</p>`,[
+[`A chi affida il governo il re dopo l'arresto di Mussolini nel 1943?`,[`Al maresciallo Pietro Badoglio`,`Ad Armando Diaz`,`A Luigi Cadorna`,`A Giovanni Giolitti`],`25 luglio 1943, dopo il voto del Gran Consiglio.`],
+[`L'armistizio del 1943 è firmato e annunciato lo stesso giorno, l'8 settembre.`,false,`Firmato in segreto il 3 settembre, annunciato l'8 settembre.`],
+[`Dove si rifugiano il re e Badoglio dopo l'armistizio?`,[`A Brindisi`,`A Salò`,`A Milano`,`A Londra`],`Intanto i tedeschi occupano gran parte dell'Italia.`]]],
+['fa',F5,`La Repubblica di Salò e la Resistenza`,`<p>Mussolini viene <b>liberato dai tedeschi</b> e, nel Nord Italia, fonda la <b>Repubblica Sociale Italiana (RSI)</b>, conosciuta anche come <b>Repubblica di Salò</b>, uno Stato fascista dipendente dalla Germania nazista.</p>
+<p>L'Italia si ritrova così divisa: il <b>Sud</b> è progressivamente liberato dagli <b>Alleati</b>, mentre il <b>Nord</b> rimane sotto il controllo dei <b>nazifascisti</b>.</p>
+<p>In questo periodo nasce e si sviluppa la <b>Resistenza</b> italiana, formata da <b>partigiani</b> appartenenti a diverse forze politiche, che combattono contro l'occupazione tedesca e il fascismo. La lotta partigiana diventa fondamentale per la <b>liberazione</b> del Paese.</p>`,[
+[`Che cos'è la Repubblica di Salò?`,[`Lo Stato fascista del Nord, dipendente dalla Germania`,`Il governo del re a Brindisi`,`Il territorio liberato dagli Alleati`,`Il nome dato all'Italia dopo il 1946`],`Detta anche Repubblica Sociale Italiana (RSI).`],
+[`Chi combatte nella Resistenza?`,[`Partigiani di diverse forze politiche`,`Solo i soldati del re`,`Le camicie nere`,`I soldati tedeschi`],`Combattono contro l'occupazione tedesca e il fascismo.`],
+[`Dopo il 1943 il Sud Italia è sotto il controllo dei nazifascisti.`,false,`Il Sud è liberato dagli Alleati; il Nord resta ai nazifascisti.`]]],
+['fa',F5,`La fine del fascismo`,`<p>Nell'<b>aprile del 1945</b> le forze partigiane e gli Alleati avanzano nella liberazione dell'Italia.</p>
+<p>Mussolini tenta di fuggire, ma viene catturato e <b>fucilato il 28 aprile 1945</b> insieme alla sua amante <b>Claretta Petacci</b>. I loro corpi vengono esposti a testa in giù in <b>piazzale Loreto</b>, a <b>Milano</b>.</p>
+<p>Con questi avvenimenti termina definitivamente il regime fascista in Italia, dopo <b>oltre vent'anni di dittatura</b>.</p>`,[
+[`Quando viene fucilato Mussolini?`,[`28 aprile 1945`,`25 luglio 1943`,`8 settembre 1943`,`10 giugno 1940`],`Insieme a Claretta Petacci.`],
+[`Dove vengono esposti i corpi di Mussolini e Claretta Petacci?`,[`In piazzale Loreto, a Milano`,`In piazza Venezia, a Roma`,`A Salò`,`A Brindisi`],`A testa in giù.`]]]
+].map(([u,s,t,h,q],i)=>({i,u,s,t,h,q}));
+
+const Q=[];L.forEach(l=>l.q.forEach(([q,o,e])=>Q.push({id:Q.length,u:l.u,l:l.i,q,o,e})));
+
+// ===== EVENTI (un evento può appartenere a più capitoli) =====
+const E=[
+[1859,'1859',`Darwin pubblica «L'origine delle specie»`,'be'],
+[1867,'1867',`Alfred Nobel inventa la dinamite`,'be'],
+[1870,'1870',`Fine della guerra franco-prussiana: inizia la Belle Époque`,'be'],
+[1871,'1871',`Nasce il Secondo Reich; la Francia perde Alsazia e Lorena`,'be'],
+[1878,'1878',`Congresso di Berlino sulla questione balcanica`,'be'],
+[1882,'1882',`Nasce la Triplice Alleanza: Germania, Austria-Ungheria, Italia`,'be gm'],
+[1884.9,'1884–1885',`Conferenza di Berlino: spartizione dell'Africa`,'be'],
+[1888,'1888',`Guglielmo II sale al trono in Germania`,'be'],
+[1895,'1895',`I fratelli Lumière inventano il cinema`,'be'],
+[1896.17,'1 marzo 1896',`Battaglia di Adua: l'Italia è sconfitta dall'Etiopia`,'be'],
+[1898.4,'1898',`Milano: Bava Beccaris spara con i cannoni sulla folla`,'be'],
+[1900.57,'29 luglio 1900',`Umberto I ucciso a Monza da Gaetano Bresci`,'be'],
+[1903,'1903',`Primo volo dei fratelli Wright`,'be'],
+[1904.1,'1904–1905',`Guerra russo-giapponese, vince il Giappone`,'be'],
+[1905.06,'22 gennaio 1905',`Domenica di sangue a San Pietroburgo`,'be'],
+[1907,'1907',`Si completa la Triplice Intesa: Francia, Gran Bretagna, Russia`,'be gm'],
+[1914.49,'28 giugno 1914',`Attentato di Sarajevo a Francesco Ferdinando`,'gm'],
+[1914.57,'28 luglio 1914',`L'Austria-Ungheria dichiara guerra alla Serbia`,'gm'],
+[1914.6,'agosto 1914',`Il Giappone entra in guerra con l'Intesa`,'gm'],
+[1914.85,'novembre 1914',`L'Impero ottomano entra in guerra con gli Imperi centrali`,'gm'],
+[1915.32,'26 aprile 1915',`Patto di Londra, firmato in segreto`,'gm'],
+[1915.36,'maggio 1915',`Radiose giornate di maggio`,'gm'],
+[1915.39,'24 maggio 1915',`L'Italia entra in guerra contro l'Austria-Ungheria`,'gm'],
+[1916.2,'1916',`Battaglie di Verdun e della Somme; arrivano i carri armati inglesi`,'gm'],
+[1916.37,'maggio 1916',`Strafexpedition austriaca contro l'Italia`,'gm'],
+[1917.15,'febbraio 1917',`Rivoluzione di febbraio: Nicola II abdica`,'rr gm'],
+[1917.26,'6 aprile 1917',`Gli Stati Uniti entrano in guerra`,'gm'],
+[1917.58,'1 agosto 1917',`Benedetto XV: la guerra è un'«inutile strage»`,'gm'],
+[1917.81,'24 ottobre 1917',`Disfatta di Caporetto, ritirata sul Piave`,'gm'],
+[1917.83,'ottobre 1917',`Rivoluzione d'ottobre: Lenin al potere`,'rr gm'],
+[1918.02,'8 gennaio 1918',`I Quattordici punti di Wilson`,'gm'],
+[1918.17,'3 marzo 1918',`Trattato di Brest-Litovsk: la Russia esce dalla guerra`,'rr gm'],
+[1918.3,'1918–1922',`Guerra civile russa: Armata Rossa contro Armata Bianca`,'rr'],
+[1918.46,'giugno 1918',`Battaglia del Solstizio sul Piave`,'gm'],
+[1918.8,'ottobre 1918',`Vittoria italiana a Vittorio Veneto`,'gm'],
+[1918.84,'3 novembre 1918',`Armistizio di Villa Giusti tra Italia e Austria-Ungheria`,'gm'],
+[1918.86,'11 novembre 1918',`Armistizio di Compiègne: fine della guerra`,'gm'],
+[1918.9,'1918–1919',`Epidemia di spagnola, circa 50 milioni di morti`,'dg'],
+[1919.05,'gennaio 1919',`Si apre la Conferenza di pace di Parigi`,'dg'],
+[1919.1,'1919',`Don Sturzo fonda il Partito popolare italiano`,'fa'],
+[1919.22,'1919',`Mussolini fonda i Fasci italiani di combattimento`,'dg fa'],
+[1919.49,'28 giugno 1919',`Trattato di Versailles`,'dg'],
+[1919.6,'1919–1920',`Biennio rosso in Italia`,'dg fa'],
+[1919.7,'1919',`Nasce la Società delle Nazioni (operativa dal 1920)`,'dg'],
+[1919.8,'1919–1929',`Ruggenti anni Venti negli Stati Uniti`,'dg'],
+[1920.87,'1920',`Trattato di Rapallo: finisce l'impresa di Fiume`,'fa'],
+[1921.05,'1921',`Nasce il Partito comunista italiano`,'fa'],
+[1921.5,'1921–1922',`Biennio nero: violenza delle squadre fasciste`,'dg fa'],
+[1921.86,'1921',`Nasce il Partito nazionale fascista`,'dg fa'],
+[1922.82,'28 ottobre 1922',`Marcia su Roma`,'dg fa'],
+[1922.83,'30 ottobre 1922',`Mussolini presidente del Consiglio`,'dg fa'],
+[1922.99,'1922',`Nasce l'URSS`,'rr'],
+[1923,'1923',`Legge Acerbo`,'fa'],
+[1924.45,'1924',`Elezioni, delitto Matteotti, secessione dell'Aventino`,'fa'],
+[1925.0,'3 gennaio 1925',`Mussolini si assume la responsabilità: inizia la dittatura`,'fa'],
+[1925.4,'1925',`Battaglia del grano`,'fa'],
+[1925.9,'1925–1926',`Leggi fascistissime`,'fa'],
+[1929.1,'1929',`Patti Lateranensi con la Chiesa`,'fa'],
+[1929.8,'1929',`Crollo di Wall Street`,'dg'],
+[1935.8,'1935',`L'Italia invade l'Etiopia`,'fa'],
+[1936.35,'1936',`Proclamazione dell'Impero italiano`,'fa'],
+[1938.8,'1938',`Leggi razziali`,'fa'],
+[1939.3,'1939',`Invasione dell'Albania e Patto d'Acciaio`,'fa'],
+[1940.44,'10 giugno 1940',`L'Italia entra nella Seconda guerra mondiale`,'fa'],
+[1943.56,'25 luglio 1943',`Il Gran Consiglio sfiducia Mussolini: arresto e governo Badoglio`,'fa'],
+[1943.67,'3 settembre 1943',`Firma segreta dell'armistizio con gli Alleati`,'fa'],
+[1943.69,'8 settembre 1943',`Annuncio dell'armistizio; i tedeschi occupano l'Italia`,'fa'],
+[1943.72,'1943',`Nasce la Repubblica di Salò, si sviluppa la Resistenza`,'fa'],
+[1945.32,'28 aprile 1945',`Mussolini fucilato; corpi esposti a piazzale Loreto`,'fa']
+].map(([y,d,t,u],i)=>({i,y,d,t,u:u.split(' ')}));
+
+// ===== CARTE =====
+const F=[
+['be',`Belle Époque`,`1870–1914: periodo di progresso e fiducia nel futuro, ricordato con nostalgia dopo la guerra`],
+['be',`Darwin`,`1859, «L'origine delle specie»: evoluzione per selezione naturale, contro il creazionismo`],
+['be',`Edison e Tesla`,`Corrente continua (Edison) contro corrente alternata (Tesla): la guerra delle correnti, vinta dall'alternata`],
+['be',`Fratelli Wright`,`Primo volo controllato e motorizzato, 1903`],
+['be',`Fratelli Lumière`,`Inventano il cinema, 1895`],
+['be',`Guglielmo Marconi`,`Radio e telegrafia senza fili`],
+['be',`Alfred Nobel`,`Inventa la dinamite (1867), istituisce i premi Nobel`],
+['be',`Società di massa`,`Sempre più persone partecipano alla vita economica, politica e culturale`],
+['be',`Patriottismo / Nazionalismo`,`Amore per la patria / ideologia che ritiene la propria nazione superiore`],
+['be',`Imperialismo`,`Conquista di territori in Africa e Asia per materie prime, mercati, prestigio, rotte`],
+['be',`Conferenza di Berlino`,`1884–1885, Bismarck: regole per spartire l'Africa (il Congresso del 1878 riguarda i Balcani)`],
+['be',`Menelik II`,`Imperatore d'Etiopia, sconfigge l'Italia ad Adua (1 marzo 1896)`],
+['be',`Secondo Reich`,`1871, Guglielmo I; dal 1888 Guglielmo II`],
+['be',`Weltpolitik`,`Politica estera aggressiva di Guglielmo II`],
+['be',`Guerra russo-giapponese`,`1904–1905, per Manciuria e Corea: vince il Giappone`],
+['be',`Bava Beccaris`,`Generale che nel 1898 a Milano reprime con i cannoni le proteste per il pane`],
+['be',`Gaetano Bresci`,`Anarchico, uccide Umberto I a Monza il 29 luglio 1900`],
+['be',`Domenica di sangue`,`22 gennaio 1905, San Pietroburgo: l'esercito spara su operai pacifici`],
+['be',`Duma`,`Assemblea rappresentativa concessa dallo zar nel 1905`],
+['be',`Menscevichi / Bolscevichi`,`Rivoluzione graduale / rivoluzione guidata da un partito disciplinato (Lenin)`],
+['gm',`Triplice Alleanza`,`1882: Germania, Austria-Ungheria, Italia`],
+['gm',`Triplice Intesa`,`Completata nel 1907: Francia, Gran Bretagna, Russia`],
+['gm',`Revanscismo`,`La Francia vuole riprendersi Alsazia e Lorena, perse nel 1871`],
+['gm',`Gavrilo Princip`,`Uccide Francesco Ferdinando e Sofia a Sarajevo, 28 giugno 1914`],
+['gm',`Imperi centrali`,`Germania, Austria-Ungheria, Impero ottomano, poi Bulgaria`],
+['gm',`Terre irredente`,`Trento e Trieste, ancora austro-ungariche`],
+['gm',`Il Popolo d'Italia`,`Giornale fondato da Mussolini dopo l'espulsione dal PSI (1914)`],
+['gm',`Patto di Londra`,`26 aprile 1915, segreto: l'Italia con l'Intesa per promesse territoriali`],
+['gm',`Radiose giornate`,`Maggio 1915: manifestazioni interventiste`],
+['gm',`Guerra di logoramento`,`Consumare risorse e forze del nemico (Verdun, Somme)`],
+['gm',`Luigi Cadorna`,`Generale italiano sull'Isonzo, sostituito dopo Caporetto`],
+['gm',`Strafexpedition`,`Maggio 1916: «spedizione punitiva» austriaca contro l'Italia`],
+['gm',`Caporetto`,`24 ottobre 1917: disfatta, ritirata fino al Piave`],
+['gm',`Armando Diaz`,`Sostituisce Cadorna; vince a Vittorio Veneto (ottobre 1918)`],
+['gm',`Battaglia del Solstizio`,`Giugno 1918: offensiva austriaca fermata sul Piave`],
+['gm',`Canzone del Piave`,`1918, E.A. Mario: canto patriottico, non l'inno nazionale`],
+['gm',`«Inutile strage»`,`Papa Benedetto XV, 1 agosto 1917`],
+['gm',`Ungaretti`,`Poeta soldato: Veglia, Fratelli, Soldati`],
+['gm',`Quattordici punti`,`Wilson, 8 gennaio 1918: autodeterminazione, meno armi, organizzazione per la pace`],
+['gm',`Villa Giusti`,`3 novembre 1918: armistizio Italia–Austria-Ungheria`],
+['gm',`Compiègne`,`11 novembre 1918: armistizio della Germania, fine della guerra`],
+['rr',`Rivoluzione di febbraio`,`1917: lo zar abdica, nasce un governo provvisorio che continua la guerra`],
+['rr',`Rivoluzione d'ottobre`,`1917: i bolscevichi di Lenin prendono il potere`],
+['rr',`Soviet`,`Consigli di operai e soldati`],
+['rr',`Brest-Litovsk`,`3 marzo 1918: la Russia esce dalla guerra`],
+['rr',`Armata Rossa / Bianca`,`Bolscevichi / monarchici, conservatori e oppositori: guerra civile 1918–1922`],
+['rr',`URSS`,`Nasce nel 1922: Unione delle Repubbliche Socialiste Sovietiche`],
+['dg',`Spagnola`,`Epidemia 1918–1919, circa 50 milioni di morti`],
+['dg',`Clemenceau, Lloyd George, Orlando`,`Francia, Gran Bretagna, Italia alla Conferenza di Parigi (con Wilson per gli USA)`],
+['dg',`Autodeterminazione dei popoli`,`Ogni popolo sceglie liberamente il proprio governo, senza domini stranieri`],
+['dg',`Versailles`,`28 giugno 1919: condizioni durissime alla Germania`],
+['dg',`Società delle Nazioni`,`1919 (operativa 1920): senza esercito e senza USA`],
+['dg',`Vittoria mutilata`,`L'Italia non ottiene Dalmazia, Fiume e colonie`],
+['dg',`Ulster`,`Regione che non ottiene l'indipendenza, a differenza dell'Irlanda`],
+['dg',`Roaring Twenties`,`Prosperità USA 1919–1929, fino al crollo di Wall Street`],
+['dg',`Biennio Rosso`,`1919–1920: scioperi e occupazioni di fabbriche e terre`],
+['dg',`Squadracce`,`Squadre fasciste del Biennio Nero (1921–1922)`],
+['fa',`Trattato di Rapallo`,`1920: fine dell'impresa di Fiume di D'Annunzio`],
+['fa',`Luigi Sturzo`,`Fonda il Partito popolare italiano, 1919`],
+['fa',`PCI`,`1921: Gramsci, Bordiga, Togliatti`],
+['fa',`Marcia su Roma`,`28 ottobre 1922; il 30 Mussolini è presidente del Consiglio`],
+['fa',`Legge Acerbo`,`1923: premio di maggioranza`],
+['fa',`Giacomo Matteotti`,`Denuncia i brogli del 1924, viene assassinato`],
+['fa',`Aventino`,`L'opposizione abbandona il Parlamento per protesta`],
+['fa',`Leggi fascistissime`,`1925–1926: fine di partiti, stampa libera e sciopero`],
+['fa',`OVRA`,`Polizia segreta fascista`],
+['fa',`Minculpop`,`Ministero della Cultura Popolare: propaganda`],
+['fa',`Patti Lateranensi`,`1929: Città del Vaticano sovrana, Roma capitale riconosciuta`],
+['fa',`Balilla e Dopolavoro`,`Organizzazione dei giovani / tempo libero`],
+['fa',`Autarchia`,`Autosufficienza economica dopo le sanzioni della SdN`],
+['fa',`Patto d'Acciaio`,`1939: alleanza con la Germania nazista`],
+['fa',`Pietro Badoglio`,`Capo del governo dopo il 25 luglio 1943`],
+['fa',`8 settembre 1943`,`Annuncio dell'armistizio (firmato il 3)`],
+['fa',`RSI`,`Repubblica di Salò, Stato fascista al Nord dipendente dalla Germania`],
+['fa',`Piazzale Loreto`,`Milano, dove vengono esposti i corpi di Mussolini e Petacci (aprile 1945)`]
+].map(([u,f,b],i)=>({i,u,f,b}));
+
+// ===== stato salvato =====
+const KEY='storia1870-v3';
+const blank=()=>({done:{},pos:{},best:{},wrong:[],known:{},cur:'be'});
+let st=blank();
+try{Object.assign(st,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const $=s=>document.querySelector(s);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const of=u=>L.filter(l=>l.u===u);
+const nDone=u=>of(u).filter(l=>st.done[l.i]).length;
+const arrow=`<svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+const top=el=>window.scrollTo({top:Math.max(0,el.getBoundingClientRect().top+scrollY-76)});
+
+function pills(el,val,all,cb){
+ el.innerHTML=(all?`<button data-u="all" aria-pressed="${val==='all'}">Tutto</button>`:'')+CH.map((c,k)=>`<button data-u="${c.id}" aria-pressed="${val===c.id}">${k+1}. ${c.s}</button>`).join('');
+ el.onclick=e=>{const b=e.target.closest('button');if(b)cb(b.dataset.u)};
+ const on=el.querySelector('[aria-pressed=true]');if(on)el.scrollLeft=on.offsetLeft-20;
+}
+
+// ===== EFFETTI: suoni, coriandoli, messaggi =====
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let ac=null;
+function tone(f,t0,d,type='sine',vol=.18){
+ if(st.mute)return;
+ try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();
+  const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+t0;
+  o.type=type;o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);
+  o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(e){}
+}
+const sfx={
+ ok:s=>{const b=523*Math.pow(1.06,Math.min(s,8));tone(b,0,.18,'triangle');tone(b*1.26,.08,.2,'triangle');tone(b*1.5,.16,.32,'triangle')},
+ no:()=>{tone(220,0,.18,'sawtooth',.06);tone(175,.12,.28,'sawtooth',.06)},
+ tick:()=>tone(880,0,.06,'sine',.08),
+ win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.3,'triangle')),
+ party:()=>{[523,659,784,1047,784,1047,1319].forEach((f,i)=>tone(f,i*.1,i>5?.6:.22,'triangle'));tone(262,0,.9,'sine',.1)}
+};
+const cv=$('#fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+const COL=['#36cd84','#5fe0a0','#ffffff','#ffd166','#ff7aa2','#7cc8ff'];
+function confetti(n,el,spread){
+ if(still)return;
+ const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/3,width:0,height:0};
+ const x=r.left+r.width/2,y=r.top+r.height/2,dpr=Math.min(devicePixelRatio||1,2);
+ cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;cx.setTransform(dpr,0,0,dpr,0,0);
+ for(let i=0;i<n;i++){const a=-Math.PI/2+(Math.random()-.5)*spread,v=6+Math.random()*9;
+  parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,w:6+Math.random()*6,h:4+Math.random()*5,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:COL[i%COL.length],life:0})}
+ if(!raf)raf=requestAnimationFrame(step);
+}
+function step(){
+ cx.clearRect(0,0,innerWidth,innerHeight);
+ parts=parts.filter(p=>p.y<innerHeight+30&&p.life<220);
+ for(const p of parts){p.life++;p.vy+=.32;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;
+  cx.save();cx.translate(p.x,p.y);cx.rotate(p.r);cx.fillStyle=p.c;cx.fillRect(-p.w/2,-p.h/2,p.w,p.h*Math.abs(Math.cos(p.life/6)));cx.restore()}
+ raf=parts.length?requestAnimationFrame(step):0;
+}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1900)}
+const PRAISE=['Esatto!','Giusto!','Bravo!','Perfetto!','Ottimo!','Grande!','Così si fa!','Ben fatto!'];
+const STREAK={3:'3 di fila!',5:'5 di fila, sei in forma!',7:'7 di fila, inarrestabile!',10:'10 di fila, da 10 e lode!'};
+const flame=`<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c1 3.5 5 5.5 5 11a5 5 0 0 1-10 0c0-2.5 1.2-4 2.5-5 .2 2 1 3 2 3.5C11 9 11 5.5 12 2z"/></svg>`;
+let streak=0;
+function celebrate(ok,t){
+ if(ok===t){sfx.party();confetti(160,null,Math.PI*1.6);setTimeout(()=>confetti(90,null,Math.PI*1.2),350);toast('Punteggio pieno!')}
+ else if(ok/t>=.6){sfx.win();confetti(60,null,Math.PI)}
+}
+function countUp(el,ok,t){if(!el)return;if(still){el.textContent=`${ok}/${t}`;return}let i=0;el.textContent=`0/${t}`;const iv=setInterval(()=>{el.textContent=`${Math.min(++i,ok)}/${t}`;if(i>=ok)clearInterval(iv)},Math.max(60,500/Math.max(ok,1)))}
+const SPK=`<svg class="i" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>`,MUT=`<svg class="i" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`;
+function sndBtn(){const b=$('#snd');b.innerHTML=st.mute?MUT:SPK;b.setAttribute('aria-label',st.mute?'Suoni disattivati: tocca per attivarli':'Suoni attivi: tocca per disattivarli')}
+$('#snd').onclick=()=>{st.mute=!st.mute;save();sndBtn();if(!st.mute)sfx.tick()};
+sndBtn();
+
+// ===== motore dei quiz (usato da verifiche, quiz finali e quiz libero) =====
+const prep=(pool,n)=>shuf(pool).slice(0,n).map(q=>({...q,opts:Array.isArray(q.o)?shuf(q.o.map((t,k)=>({t,c:k===0}))):[{t:'Vero',c:q.o===true},{t:'Falso',c:q.o===false}]}));
+function play(el,qs,label,end){
+ let i=0,ok=0,ans=false;streak=0;
+ const show=()=>{ans=false;const q=qs[i];
+  el.innerHTML=`<div class="lhead"><span>${label} · domanda ${i+1} di ${qs.length}</span>${streak>=2?`<span class="streak">${flame}${streak} di fila</span>`:`<span>${ok} giuste</span>`}</div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>
+  <div class="qcard">${q.date?'':`<span class="mute" style="font-size:14px">Capitolo ${CN[q.u].k} · ${L[q.l].t}</span>`}<p class="q">${q.q}</p><div class="opts">${q.opts.map((o,k)=>`<button data-qo="${k}">${o.t}</button>`).join('')}</div><div class="qfb"></div></div>`};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.qn!==undefined){i++;if(i<qs.length){sfx.tick();show();top(el)}else{el.onclick=null;end(ok,qs.length);countUp(el.querySelector('.score'),ok,qs.length);celebrate(ok,qs.length);top(el)}return}
+  if(b.dataset.qo===undefined||ans)return;
+  ans=true;const q=qs[i],o=q.opts[+b.dataset.qo];
+  el.querySelectorAll('.opts button').forEach((x,k)=>{x.disabled=true;if(q.opts[k].c)x.classList.add('ok')});
+  if(o.c){ok++;streak++;sfx.ok(streak);confetti(streak>=3?55:30,b,Math.PI*.9);if(STREAK[streak]){toast(STREAK[streak]);setTimeout(sfx.win,350)}}
+  else{b.classList.add('ko');streak=0;sfx.no();if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}}
+  if(q.id!=null){const w=new Set(st.wrong);o.c?w.delete(q.id):w.add(q.id);st.wrong=[...w];save()}
+  const f=el.querySelector('.qfb');
+  f.innerHTML=`<div class="fb"><strong class="${o.c?'praise':''}" style="color:${o.c?'var(--gt)':'var(--r)'}">${o.c?PRAISE[Math.floor(Math.random()*PRAISE.length)]:'Sbagliato, ecco la risposta giusta'}</strong>${o.c&&streak>=2?`<span class="streak" style="margin:2px 0 8px">${flame}${streak} di fila</span><br>`:''}${q.e}</div><div class="row" style="margin-top:14px"><button class="btn g" data-qn style="flex:1">${i+1<qs.length?'Prossima domanda':'Vedi il risultato'} ${arrow}</button></div>`;
+  f.scrollIntoView({block:'nearest'});
+ };
+ show();
+}
+const verdict=(ok,t)=>ok===t?'Tutto giusto, complimenti!':ok/t>=.6?'Bene! Controlla le spiegazioni delle risposte sbagliate.':'Meglio ripassare un po\': le domande sbagliate restano salvate in «I miei errori».';
+
+// ===== HOME =====
+function home(){
+ const done=Object.keys(st.done).length,p=done/L.length,n=75,on=Math.round(p*n);
+ let s='';for(let i=0;i<n;i++){const a=i/n*Math.PI*2-Math.PI/2,c=Math.cos(a),si=Math.sin(a);
+  s+=`<line x1="${(150+c*112).toFixed(1)}" y1="${(150+si*112).toFixed(1)}" x2="${(150+c*138).toFixed(1)}" y2="${(150+si*138).toFixed(1)}" stroke="${i<on?'#36cd84':'#1c444b'}" stroke-width="3.2" stroke-linecap="round"/>`}
+ $('#ring').innerHTML=s;
+ $('#perc').textContent=Math.round(p*100)+'%';
+ const nx=L.find(l=>!st.done[l.i]);
+ $('#cont').innerHTML=(done===0?'Inizia a studiare':nx?`Continua: ${nx.t}`:'Ripassa con il quiz')+arrow;
+ $('#cont').dataset.go=nx?nx.i:'';
+ $('#chs').innerHTML=CH.map((c,k)=>{const t=of(c.id).length,d=nDone(c.id),b=st.best['final'+c.id];
+  return `<button class="ch" data-u="${c.id}"><small>Capitolo ${k+1} · ${c.r}</small><h3>${c.n}</h3><div class="bar" style="width:100%"><i style="width:${d/t*100}%"></i></div><span class="go">${d} di ${t} lezioni${b!=null?` · quiz finale ${b}/10`:''}<i>${arrow}</i></span></button>`}).join('');
+}
+$('#cont').onclick=e=>{const g=e.currentTarget.dataset.go;if(g===''){e.preventDefault();location.hash='quiz';return}const l=L[+g];st.cur=l.u;st.pos[l.u]=of(l.u).indexOf(l);save()};
+$('#chs').onclick=e=>{const b=e.target.closest('.ch');if(!b)return;st.cur=b.dataset.u;const k=of(st.cur).findIndex(l=>!st.done[l.i]);st.pos[st.cur]=k<0?of(st.cur).length:k;save();location.hash='lezioni'};
+
+// ===== LEZIONI, VERIFICHE E QUIZ FINALE =====
+let mode='read';
+function lessons(scroll){
+ const u=st.cur,ls=of(u),c=CN[u],n=ls.length;let p=Math.min(st.pos[u]||0,n);st.pos[u]=p;
+ pills($('#lpills'),u,false,v=>{st.cur=v;mode='read';lessons(true)});
+ const d=nDone(u),el=$('#lesson');
+ const head=`<div class="lhead"><span>Capitolo ${c.k} · ${c.s}</span><span style="white-space:nowrap">${d}/${n} completate</span></div><div class="bar"><i style="width:${d/n*100}%"></i></div>`;
+ if(p<n){
+  const l=ls[p];
+  if(mode==='check'){
+   el.innerHTML=head+`<p class="eye">Verifica della lezione ${p+1}</p><h2>${l.t}</h2><div id="iq"></div>`;
+   play($('#iq'),prep(Q.filter(q=>q.l===l.i),3),'Verifica',(ok,t)=>{
+    st.done[l.i]=1;save();
+    if(nDone(u)===n)setTimeout(()=>{toast(`Capitolo ${c.k} completato!`);sfx.party();confetti(120,null,Math.PI*1.6)},700);
+    $('#iq').innerHTML=`<div class="endc"><div class="score">${ok}/${t}</div><p>${verdict(ok,t)}</p><div class="row">${p+1<n?`<button class="btn g" data-act="next">Lezione ${p+2}: ${ls[p+1].t} ${arrow}</button>`:`<button class="btn g" data-act="final">Vai al quiz finale del capitolo ${arrow}</button>`}<button class="btn" data-act="reread">Rileggi la lezione</button></div></div>`;
+    idx();
+   });
+  }else{
+   el.innerHTML=head+`<p class="eye">${l.s}</p><h2><small>Lezione ${p+1} di ${n}</small>${l.t}</h2><div class="txt">${l.h}</div>
+   <div class="lnav"><button class="btn" data-k="${p-1}" ${p?'':'disabled'}>Indietro</button><button class="btn g" data-act="check">Ho capito: fai la verifica ${arrow}</button></div>
+   <p class="skip"><button class="link" data-act="skip">Salta la verifica e vai alla lezione successiva</button></p>`;
+  }
+ }else if(mode==='final'){
+  el.innerHTML=head+`<p class="eye">Quiz finale del capitolo ${c.k}</p><h2>${c.n}</h2><div id="iq"></div>`;
+  play($('#iq'),prep(Q.filter(q=>q.u===u),10),'Quiz finale',(ok,t)=>{
+   const k='final'+u;st.best[k]=Math.max(st.best[k]||0,ok);save();
+   $('#iq').innerHTML=`<div class="endc"><div class="score">${ok}/${t}</div><p>${verdict(ok,t)} Il tuo record per questo capitolo: <b>${st.best[k]}/10</b>.</p>
+   <div class="row">${c.k<CH.length?`<button class="btn g" data-nextch="1">Capitolo ${c.k+1}: ${CH[c.k].n} ${arrow}</button>`:`<a class="btn g" href="#quiz">Quiz su tutto il programma ${arrow}</a>`}<button class="btn" data-act="final">Rifai il quiz finale</button></div>
+   <div class="row" style="margin-top:10px"><a class="btn" href="#date" data-ch="${u}">Ordina le date</a><a class="btn" href="#carte" data-ch="${u}">Ripassa con le carte</a></div></div>`;
+  });
+ }else{
+  const b=st.best['final'+u];
+  el.innerHTML=head+`<p class="eye">Fine del capitolo ${c.k}</p><h2>Quiz finale: ${c.n}</h2><div class="endc"><p class="txt">10 domande su tutte le lezioni del capitolo, con la spiegazione dopo ogni risposta.${b!=null?` Il tuo record: <b>${b}/10</b>.`:''}</p>
+  <div class="row"><button class="btn g" data-act="final">Inizia il quiz finale ${arrow}</button><button class="btn" data-k="0">Ricomincia dalla lezione 1</button></div></div>`;
+ }
+ idx();save();
+ if(scroll)top($('#v-lezioni'));
+}
+function idx(){
+ const u=st.cur,ls=of(u),p=st.pos[u];let last='';
+ $('#idxs').textContent=`Indice: ${ls.length} lezioni e quiz finale`;
+ $('#idxl').innerHTML=ls.map((l,k)=>{const h=l.s!==last?`<li class="sh">${l.s}</li>`:'';last=l.s;
+  return h+`<li class="${st.done[l.i]?'done':''}"><button data-k="${k}" ${k===p?'aria-current="step"':''}><span class="ck">${st.done[l.i]?'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2"><path d="M5 12l5 5 9-10"/></svg>':k+1}</span>${l.t}</button></li>`}).join('')
+  +`<li class="sh">Fine capitolo</li><li class="${st.best['final'+u]!=null?'done':''}"><button data-act="final" ${p===ls.length?'aria-current="step"':''}><span class="ck">Q</span>Quiz finale del capitolo${st.best['final'+u]!=null?` · record ${st.best['final'+u]}/10`:''}</button></li>`;
+}
+$('#v-lezioni').addEventListener('click',e=>{
+ const b=e.target.closest('button,a');if(!b||b.dataset.qo!==undefined||b.dataset.qn!==undefined)return;
+ const u=st.cur,ls=of(u),p=st.pos[u];
+ if(b.dataset.ch){qu=tu=fu=b.dataset.ch;return}
+ if(b.closest('#idx'))$('#idx').open=false;
+ const a=b.dataset.act;
+ if(b.dataset.k!==undefined){st.pos[u]=+b.dataset.k;mode='read'}
+ else if(a==='check')mode='check';
+ else if(a==='skip'){st.done[ls[p].i]=1;st.pos[u]=p+1;mode='read'}
+ else if(a==='next'){st.pos[u]=p+1;mode='read'}
+ else if(a==='reread')mode='read';
+ else if(a==='final'){st.pos[u]=ls.length;mode='final'}
+ else if(b.dataset.nextch){st.cur=CH[CN[u].k].id;const k=of(st.cur).findIndex(l=>!st.done[l.i]);st.pos[st.cur]=k<0?0:k;mode='read'}
+ else return;
+ lessons(true);
+});
+
+// ===== DATE =====
+let tu='all',ord=[];
+const inCh=(e,u)=>u==='all'||e.u.includes(u);
+function dates(){
+ pills($('#tpills'),tu,true,v=>{tu=v;dates()});
+ $('#tl').innerHTML=E.filter(e=>inCh(e,tu)).map(e=>`<li><span class="d">${e.d}</span><span class="t">${e.t}</span>${tu==='all'?`<span class="c">${e.u.map(x=>`Cap. ${CN[x].k} · ${CN[x].s}`).join(' / ')}</span>`:''}</li>`).join('');
+ newOrder();
+}
+function newOrder(){
+ const seen=new Set(),pick=[];
+ for(const e of shuf(E.filter(e=>inCh(e,tu)))){const k=e.d.match(/\d{4}/)[0];if(!seen.has(k)){seen.add(k);pick.push(e)}if(pick.length===5)break}
+ ord=shuf(pick);drawOrder();$('#ordres').textContent='';
+}
+const up=`<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg>`;
+function drawOrder(res){
+ $('#ord').innerHTML=ord.map((e,k)=>`<li class="${res?res[k]?'ok':'ko':''}"><span>${res?`<em>${e.d}</em>`:''}${e.t}</span>
+ <button data-m="${k}" data-d="-1" aria-label="Sposta su" ${k?'':'disabled'}>${up}</button>
+ <button data-m="${k}" data-d="1" aria-label="Sposta giù" ${k<ord.length-1?'':'disabled'} style="transform:rotate(180deg)">${up}</button></li>`).join('');
+}
+$('#ord').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const k=+b.dataset.m,j=k+(+b.dataset.d);[ord[k],ord[j]]=[ord[j],ord[k]];drawOrder();$('#ordres').textContent='';
+ const nb=$(`#ord button[data-m="${j}"][data-d="${b.dataset.d}"]`);(nb&&!nb.disabled?nb:$(`#ord button[data-m="${j}"]`)).focus()});
+$('#ordchk').onclick=()=>{const right=ord.slice().sort((a,b)=>a.y-b.y),r=ord.map((e,k)=>e===right[k]),n=r.filter(Boolean).length;drawOrder(r);
+ if(n===ord.length){sfx.party();confetti(110,$('#ord'),Math.PI*1.4)}else if(n)sfx.ok(0);else sfx.no();
+ $('#ordres').innerHTML=n===ord.length?'<b>Perfetto, tutto in ordine!</b>':`<b>${n} su ${ord.length} al posto giusto.</b> Sopra ogni evento ora vedi la sua data: correggi l'ordine e ricontrolla.`};
+$('#ordnew').onclick=newOrder;
+
+// ===== QUIZ LIBERO =====
+let qu='all',qm='dom';
+const MODES=[['dom','Domande','Su fatti, persone e concetti'],['date','Date','Quando è successo?'],['err','I miei errori','Rifai le domande sbagliate']];
+function quiz(){
+ $('#qsetup').hidden=false;$('#qarea').innerHTML='';
+ pills($('#qpills'),qu,true,v=>{qu=v;quiz()});
+ const ne=st.wrong.filter(i=>qu==='all'||Q[i].u===qu).length;
+ $('#qmodes').innerHTML=MODES.map(([k,n,d])=>`<button data-m="${k}" aria-pressed="${qm===k}"><b>${n}${k==='err'?` (${ne})`:''}</b><span>${d}</span></button>`).join('');
+ const b=st.best[qu+qm];
+ $('#qbest').innerHTML=qm==='err'?'':b!=null?`Il tuo record qui: <b>${b} su 10</b>`:'10 domande, con la spiegazione dopo ogni risposta.';
+}
+$('#qmodes').onclick=e=>{const b=e.target.closest('button');if(b){qm=b.dataset.m;quiz()}};
+const yr=x=>x.d.match(/\d{4}/)[0];
+function dateQ(e){
+ const others=[];for(const x of shuf(E))if(others.length<3&&yr(x)!==yr(e)&&!others.some(y=>yr(y)===yr(x)))others.push(x);
+ return {date:1,u:e.u[0],q:`Quando avviene questo evento?<span>${e.t}</span>`,o:[e.d,...others.map(x=>x.d)],e:`${e.t}: ${e.d}.`};
+}
+$('#qgo').onclick=()=>{
+ let pool;
+ if(qm==='err')pool=Q.filter(q=>st.wrong.includes(q.id)&&(qu==='all'||q.u===qu));
+ else if(qm==='date')pool=E.filter(e=>inCh(e,qu)).map(dateQ);
+ else pool=Q.filter(q=>qu==='all'||q.u===qu);
+ if(!pool.length){$('#qbest').innerHTML='<b>Nessun errore da ripassare qui.</b> Ottimo lavoro!';return}
+ $('#qsetup').hidden=true;
+ play($('#qarea'),prep(pool,10),'Quiz libero',(ok,t)=>{
+  const k=qu+qm;if(qm!=='err'&&t===10)st.best[k]=Math.max(st.best[k]||0,ok);save();
+  $('#qarea').innerHTML=`<div class="qcard" style="text-align:center"><div class="score">${ok}/${t}</div><p style="margin:12px 0 20px">${verdict(ok,t)}</p><div class="row" style="justify-content:center"><button class="btn g" id="qagain">Rifai</button><button class="btn" id="qback">Cambia quiz</button></div></div>`;
+  $('#qagain').onclick=()=>$('#qgo').click();$('#qback').onclick=quiz;
+ });
+};
+
+// ===== CARTE =====
+let fu='all',fd=[],fi=0,back=false;
+function cards(){pills($('#fpills'),fu,true,v=>{fu=v;cards()});fd=F.filter(f=>fu==='all'||f.u===fu);fi=0;back=false;fshow()}
+function fshow(){
+ const f=fd[fi],k=fd.filter(x=>st.known[x.i]).length;
+ $('#fstat').innerHTML=`<span>Carta ${fi+1} di ${fd.length}</span><span style="color:var(--gt)">La so: ${k}</span><span>Da imparare: ${fd.length-k}</span>`;
+ const c=$('#fc');c.classList.toggle('back',back);
+ c.innerHTML=back?`<div>${f.b}<small>Tocca per tornare alla domanda</small></div>`:`<div><div class="f">${f.f}</div><small>Tocca la carta per vedere la risposta</small></div>`;
+}
+const flip=()=>{back=!back;sfx.tick();fshow()};
+$('#fc').onclick=flip;
+$('#fc').onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}};
+const fnext=()=>{fi=(fi+1)%fd.length;back=false;fshow()};
+$('#fok').onclick=e=>{const was=st.known[fd[fi].i];st.known[fd[fi].i]=1;save();sfx.ok(0);if(!was)confetti(22,e.currentTarget,Math.PI*.8);
+ if(!was&&fd.every(x=>st.known[x.i])){toast('Tutte le carte imparate!');setTimeout(sfx.party,250);confetti(120,null,Math.PI*1.6)}fnext()};
+$('#fko').onclick=()=>{delete st.known[fd[fi].i];save();fnext()};
+$('#fprev').onclick=()=>{fi=(fi-1+fd.length)%fd.length;back=false;fshow()};
+$('#fmix').onclick=()=>{fd=shuf(fd.filter(x=>!st.known[x.i])).concat(fd.filter(x=>st.known[x.i]));fi=0;back=false;fshow()};
+
+// ===== APPUNTI =====
+function notes(){
+ const raw=$('#cerca').value.trim(),q=raw.toLowerCase(),esc=q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+ const hl=h=>q?h.replace(/>([^<]+)</g,(m,t)=>'>'+t.replace(new RegExp(esc,'gi'),x=>`<mark>${x}</mark>`)+'<'):h;
+ let n=0;
+ $('#ap').innerHTML=CH.map((c,k)=>{
+  const ls=of(c.id).map((l,j)=>({...l,j})).filter(l=>!q||(l.s+' '+l.t+' '+l.h.replace(/<[^>]+>/g,'')).toLowerCase().includes(q));n+=ls.length;let last='';
+  return ls.length?`<h3 class="cht">${k+1}. ${c.n} <span class="mute">(${c.r})</span></h3>`+ls.map(l=>{const h=l.s!==last?`<p class="sh">${hl('>'+l.s+'<').slice(1,-1)}</p>`:'';last=l.s;return h+`<article><h4>Lezione ${l.j+1}. ${hl('>'+l.t+'<').slice(1,-1)}</h4><div class="txt">${hl(l.h)}</div></article>`}).join(''):''}).join('')||'<p>Nessun risultato. Prova con un\'altra parola.</p>';
+ $('#cnt').textContent=q?`${n} ${n===1?'lezione contiene':'lezioni contengono'} «${raw}»`:`${L.length} lezioni in ${CH.length} capitoli`;
+}
+$('#cerca').addEventListener('input',notes);
+
+// ===== NAVIGAZIONE =====
+const V=['home','lezioni','date','quiz','carte','appunti'];
+function route(){
+ const h=location.hash.slice(1),v=V.includes(h)?h:'home';
+ V.forEach(x=>$('#v-'+x).hidden=x!==v);
+ document.querySelectorAll('.dnav a,.tabbar a').forEach(a=>a.getAttribute('href')==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(v==='lezioni')mode=(st.pos[st.cur]||0)>=of(st.cur).length?'end':'read';
+ ({home,lezioni:lessons,date:dates,quiz,carte:cards,appunti:notes})[v]();
+ window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+let armed=false;
+$('#reset').onclick=e=>{const b=e.currentTarget;
+ if(!armed){armed=true;b.textContent='Sicuro? Tocca di nuovo per azzerare';setTimeout(()=>{armed=false;b.textContent='Azzera i progressi'},4000);return}
+ st=blank();save();armed=false;b.textContent='Azzera i progressi';route()};
+route();
+}
+</script>
+</body>
+</html>
